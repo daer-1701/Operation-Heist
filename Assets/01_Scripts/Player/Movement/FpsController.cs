@@ -48,6 +48,10 @@ namespace OperationHeist.Player
         readonly Collider[] _overlapBuffer = new Collider[OverlapBufferSize];
 
         Vector3 _verticalVelocity;
+        AudioSource _footsteps;
+        float _stepDistance;
+        int _stepIndex;
+        bool _contractAudio;
         float _pitch;
         float _targetHeight;
         /// <summary>Local Y of the camera minus capsule height at standing setup (eye offset).</summary>
@@ -119,6 +123,7 @@ namespace OperationHeist.Player
             CachePitchFromCamera();
             BuildInputActions();
             _initialized = true;
+            _contractAudio = CampaignContract.ForScene(gameObject.scene.name) != null;
 
             ApplyLocalControlState(captureCursor: _hasLocalControl && Application.isFocused);
         }
@@ -406,7 +411,26 @@ namespace OperationHeist.Player
             }
 
             velocity.y = _verticalVelocity.y;
+            Vector3 before = transform.position;
             _controller.Move(velocity * Time.deltaTime);
+            if (_contractAudio && _controller.isGrounded)
+            {
+                Vector3 moved = transform.position - before;
+                moved.y = 0;
+                TrackFootstep(moved.magnitude, wantsRun);
+            }
+        }
+
+        void TrackFootstep(float distance, bool running)
+        {
+            _stepDistance += distance;
+            float stride = running ? 1.65f : IsCrouching ? .98f : 1.26f;
+            if (_stepDistance < stride) return;
+            _stepDistance -= stride;
+            if (_footsteps == null) _footsteps = ContractSfx.CreateSource(gameObject, false);
+            _footsteps.pitch = (++_stepIndex % 2 == 0 ? .95f : 1.04f);
+            var sound = IsCrouching ? ContractSfx.Cue.SoftStep : running ? ContractSfx.Cue.Run : ContractSfx.Cue.Step;
+            _footsteps.PlayOneShot(ContractSfx.Get(sound), IsCrouching ? .26f : .42f);
         }
 
         void ApplyGravityOnly()

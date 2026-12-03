@@ -25,6 +25,26 @@ namespace OperationHeist.Tests
         private bool IsHost => _role == "host";
 
         [UnityTest]
+        public IEnumerator CoopMenuRejectsMalformedRoomCode()
+        {
+            yield return SceneManager.LoadSceneAsync("Heist_Depot");
+            yield return null;
+            Click("Coop");
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == "Heist_DepotCoop", "formulario cooperativo");
+            yield return null;
+            var session = Object.FindAnyObjectByType<HeistNetworkSession>();
+            var code = GameObject.Find("RoomCode").GetComponent<InputField>();
+            Assert.That(code.text, Is.Empty);
+            code.text = "9-ABC123";
+            Click("Client");
+            Assert.That(session.StatusMessage, Does.Contain("código completo"));
+            Assert.That(session.IsConnecting || session.IsListening, Is.False);
+            Click("Solo");
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == "Heist_Depot", "regreso al tablero");
+            Assert.That(NetworkManager.Singleton, Is.Null);
+        }
+
+        [UnityTest]
         public IEnumerator TwoInstancesCompleteDepot()
         {
             _role = Environment.GetEnvironmentVariable("OH_COOP_TEST_ROLE");
@@ -49,14 +69,14 @@ namespace OperationHeist.Tests
 
             if (IsHost)
             {
-                Click("Host");
+                Assert.That(session.StartHost(), Is.True, session.StatusMessage);
                 Assert.That(manager.IsHost, Is.True, session.StatusMessage);
                 Signal("listening");
             }
             else
             {
                 yield return WaitFor(() => OtherSignaled("listening"), "anfitrión escuchando", 180f);
-                Click("Client");
+                Assert.That(session.StartClient(), Is.True, session.StatusMessage);
             }
 
             yield return WaitFor(() => manager.IsConnectedClient && manager.SpawnManager.PlayerObjects.Count == 2 &&
@@ -196,13 +216,13 @@ namespace OperationHeist.Tests
             var mission = session.Depot;
             if (IsHost)
             {
-                Click("Host");
+                Assert.That(session.StartHost(), Is.True, session.StatusMessage);
                 Signal("restarted");
             }
             else
             {
                 yield return WaitFor(() => OtherSignaled("restarted"), "reapertura de la sala");
-                Click("Client");
+                Assert.That(session.StartClient(), Is.True, session.StatusMessage);
             }
             yield return WaitFor(() => manager.IsConnectedClient && manager.SpawnManager.PlayerObjects.Count == 2 &&
                 mission.IsSpawned && mission.Phase == MissionPhase.Briefing, "briefing tras volver a conectar");
@@ -260,14 +280,14 @@ namespace OperationHeist.Tests
             var controls = Object.FindObjectsByType<BankSecuritySwitch>().ToDictionary(control => control.Channel);
             if (IsHost)
             {
-                Click("Host");
+                Assert.That(session.StartHost(), Is.True, session.StatusMessage);
                 Assert.That(manager.IsHost, Is.True, session.StatusMessage);
                 Signal("listening");
             }
             else
             {
                 yield return WaitFor(() => OtherSignaled("listening"), "anfitrión escuchando", 180f);
-                Click("Client");
+                Assert.That(session.StartClient(), Is.True, session.StatusMessage);
             }
             yield return WaitFor(() => manager.IsConnectedClient && manager.SpawnManager.PlayerObjects.Count == 2 &&
                 mission.IsSpawned, "dos agentes del banco", 180f);
@@ -379,7 +399,7 @@ namespace OperationHeist.Tests
             var session = Object.FindAnyObjectByType<HeistNetworkSession>();
             Assert.That(Object.FindAnyObjectByType<WirePatchMinigame>(), Is.Not.Null);
             Assert.That(EventSystem.current.GetComponent<InputSystemUIInputModule>(), Is.Not.Null);
-            Click("Host");
+            Assert.That(session.StartHost(), Is.True, session.StatusMessage);
             yield return WaitFor(() => session.IsHost && session.Manager.LocalClient.PlayerObject != null, "inicio del laboratorio");
             var player = session.Manager.LocalClient.PlayerObject;
             Assert.That(player.GetComponent<NetworkPlayerHealth>(), Is.Not.Null);

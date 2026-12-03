@@ -1,16 +1,15 @@
-# Depósito cooperativo LAN
+# Cooperativo online por código
 
-El banco también ofrece **Cooperativo LAN** desde su briefing individual. El anfitrión abre la sala y la inicia. Cualquier integrante puede conectar los cables en orden y ajustar la máscara eléctrica. Con dos o más agentes, uno pulsa **E** en la bóveda y otro confirma allí dentro de diez segundos. Un agente en una sala de una sola persona puede abrirla directamente. El equipo vuelve a la zona turquesa de la entrada para la evacuación y **Modo local** regresa al briefing del banco.
+Los cinco contratos ofrecen **Cooperativo online** desde el tablero. El anfitrión selecciona el contrato y pulsa **Crear sala**. En el briefing de la sala, pulsa **Copiar código** y comparte el código completo. Cada invitado abre **Cooperativo online**, pega el código y pulsa **Unirse**. El número inicial del código lleva al invitado al contrato del anfitrión, aunque haya abierto el formulario desde otro capítulo.
 
-En Unity 6000.5.6f1 abre `Heist_Depot` y pulsa **Cooperativo LAN** en el briefing, o abre `Heist_DepotCoop` directamente. El builder Windows incluye ambas escenas. Netcode for GameObjects 2.13.3 y Unity Transport usan el puerto UDP **7777**.
+Las salas usan Unity Relay sobre DTLS, con autenticación anónima de Unity Gaming Services. Para compilar y operar este flujo, el proyecto de Unity debe estar vinculado y tener disponibles Authentication y Relay en el Dashboard. Los jugadores necesitan Internet y un ejecutable del mismo proyecto y versión. El código tiene validez mientras el anfitrión permanezca en la sala. El anfitrión ejecuta la misión y Relay transporta la comunicación entre el equipo. [Documentación de Unity Relay](https://docs.unity.com/relay/relay-servers)
 
-1. Una persona pulsa **Anfitrión**. En la segunda instancia, pulsa **Cliente** con `127.0.0.1` en la misma PC o con la IP local del anfitrión en otra PC de la LAN.
-2. Con el equipo reunido en el briefing, el anfitrión pulsa **Iniciar misión**. Se admiten hasta cuatro jugadores antes de iniciar.
-3. Cada agente puede cargar un expediente. Mira al expediente y pulsa **E**. Con carga se camina más despacio y se bloquea el sprint. **G** devuelve la carga a su punto de recogida.
-4. Mira al terminal turquesa y pulsa **E** con carga para depositarla. Tras asegurar los tres expedientes, todos los agentes conectados deben estar dentro de la zona turquesa. Pulsa **E** en el terminal con las manos libres para evacuar.
-5. **Esc** abre el menú del agente sin detener el reloj ni la patrulla del equipo. Tras el resultado, **Cerrar sesión** permite volver a montar la sala. **Modo local** vuelve al briefing individual.
+1. Se admiten hasta cuatro agentes. Los invitados pulsan **Estoy listo** y el anfitrión pulsa **Iniciar misión**.
+2. Cada agente puede cargar una pieza. Pulsa **E** mirando el objetivo y luego **E** en el terminal para depositarla. **G** devuelve la carga al origen.
+3. Sigue las reglas de extracción de cada contrato. En el banco, dos agentes distintos confirman la bóveda dentro de diez segundos si hay al menos dos conectados. Con el expediente asegurado, un solo agente puede cerrar la extracción.
+4. **Esc** abre el menú del agente mientras el equipo sigue jugando. **Cerrar sesión** termina la conexión local y **Volver** abre el briefing individual.
 
-La patrulla, la alarma, el reloj, los depósitos y el resultado se sincronizan. El anfitrión devuelve la carga a su punto original si el portador sale. La sesión usa LAN directa y el anfitrión ejecuta la misión.
+La patrulla, la alarma, el reloj, los depósitos y el resultado se sincronizan. El anfitrión devuelve la carga a su punto original si el portador sale.
 
 Desde la integración de seguridad del 12 de noviembre, los guardias investigan, buscan y persiguen; pueden causar daño al alcance. Alarma máxima activa 60 segundos de evacuación de emergencia. Un derribado pierde control y devuelve la carga al origen. Acércate a menos de 2,4 m y **mantén F tres segundos**, sin paredes de por medio, para reanimar a un compañero antes de agotar su sangrado. Soltar o perder condiciones interrumpe la acción. Todo el equipo derribado pierde la misión; en una sala de un agente F permite una sola recuperación propia. [Reglas completas](SecuritySystems.md).
 
@@ -18,11 +17,11 @@ Desde la integración de seguridad del 12 de noviembre, los guardias investigan,
 
 ## Laboratorio de red
 
-Abre `Heist_NetworkLab` en Unity. Usa **Anfitrión** / **Cliente** como arriba. **E** recoge el expediente y **E** con carga lo deposita en modo laboratorio. **H** prueba daño en el agente propio y **F** solicita reanimar a un compañero cercano. El panel de cables conserva su componente de prueba.
+El editor puede abrir `Heist_NetworkLab` para probar el flujo de transporte de forma independiente. **E** recoge y deposita, **H** prueba daño en el agente propio y **F** solicita reanimar a un compañero cercano.
 
 Los comandos **Operation Heist → Red → Generar laboratorio LAN** y **Generar depósito cooperativo** reemplazan sus escenas generadas. El depósito cooperativo se deriva del depósito local guardado y conserva su geometría original. Conserva una copia de cualquier ajuste manual antes de regenerar.
 
-## Verificación con dos procesos
+## Regresión local con dos procesos
 
 La prueba `OperationHeist.Tests.CoopDepotLanTests.TwoInstancesCompleteDepot` se ejecuta en dos copias del proyecto con rutas absolutas completas. En ambas usa `-batchmode -nographics -runTests -testPlatform PlayMode -testFilter` con el nombre de la prueba y resultados XML distintos. Usa `OH_COOP_TEST_ROLE=host` en una y `OH_COOP_TEST_ROLE=client` en la otra. `OH_COOP_TEST_SYNC` apunta en ambas a la misma carpeta vacía para coordinar las etapas. El tráfico de juego pasa por Unity Transport en loopback.
 

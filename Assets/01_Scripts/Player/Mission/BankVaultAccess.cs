@@ -28,6 +28,8 @@ namespace OperationHeist.Player
 
         public void SetOpen(bool open)
         {
+            if (open && !IsOpen && Application.isPlaying)
+                ContractSfx.At(ContractSfx.Cue.Slide, transform.position, .52f);
             IsOpen = open;
             leaf.localRotation = open ? _closedLeaf * Quaternion.Euler(0f, -90f, 0f) : _closedLeaf;
             if (dossier != null) dossier.gameObject.SetActive(open);

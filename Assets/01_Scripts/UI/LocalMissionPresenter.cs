@@ -15,12 +15,13 @@ namespace OperationHeist.UI
         const string SensitivityKey = "OH.MouseSensitivity";
         const string FovKey = "OH.FieldOfView";
         const string VolumeKey = "OH.MasterVolume";
-        static readonly Color Ink = new Color(.046f, .064f, .073f, .99f);
-        static readonly Color Panel = new Color(.105f, .15f, .17f, .97f);
+        static readonly Color Ink = new Color(.045f, .060f, .063f, .99f);
+        static readonly Color Panel = new Color(.105f, .142f, .142f, .97f);
         static readonly Color Paper = new Color(.90f, .94f, .93f);
-        static readonly Color Amber = new Color(.94f, .73f, .35f);
+        static readonly Color Amber = new Color(.96f, .78f, .48f);
         static readonly Color Muted = new Color(.66f, .74f, .75f);
-        static readonly Color Teal = new Color(.17f, .56f, .52f);
+        static readonly Color Teal = new Color(.36f, .72f, .65f);
+        static readonly Color HudGlass = new Color(.025f, .052f, .052f, .84f);
         [SerializeField] LocalMission mission;
         HealthHudPresenter _healthHud;
         CampaignProgress _progress;
@@ -33,6 +34,9 @@ namespace OperationHeist.UI
         LocalMission _subscribed;
         Canvas _canvas;
         GameObject _hud, _menu, _eventSystem;
+        RectTransform _routeCard;
+        Text _routeName;
+        AudioSource _menuAudio;
         InputActionAsset _uiActions;
         Font _font;
         Text _objective, _cargo, _clock, _alarmText, _status, _detection;
@@ -142,30 +146,34 @@ namespace OperationHeist.UI
             scaler.matchWidthOrHeight = .5f;
             _hud = Rect("MissionHUD", root.transform).gameObject;
             Stretch(_hud.GetComponent<RectTransform>());
-            var left = Box("ObjectivePanel", _hud.transform, new Vector2(40, -36), new Vector2(720, 150), Panel, new Vector2(0, 1));
+            var left = Box("ObjectivePanel", _hud.transform, new Vector2(40, -36), new Vector2(720, 139), HudGlass, new Vector2(0, 1));
+            Box("ObjectiveAccent", left, Vector2.zero, new Vector2(3, 139), Teal, new Vector2(0, 1));
             _contract = Label(left, "Contract", "", new Vector2(24, -18), new Vector2(670, 30), 22, Paper);
             _objective = Label(left, "Objective", "", new Vector2(24, -55), new Vector2(670, 42), 29, Color.white);
             _cargo = Label(left, "Cargo", "", new Vector2(24, -103), new Vector2(670, 30), 22, Muted);
-            var right = Box("SecurityPanel", _hud.transform, new Vector2(-40, -36), new Vector2(370, 150), Panel, new Vector2(1, 1));
+            var right = Box("SecurityPanel", _hud.transform, new Vector2(-40, -36), new Vector2(370, 139), HudGlass, new Vector2(1, 1));
+            Box("SecurityAccent", right, Vector2.zero, new Vector2(370, 3), Amber, new Vector2(0, 1));
             _clock = Label(right, "Clock", "", new Vector2(22, -16), new Vector2(325, 42), 32, Color.white);
             _alarmText = Label(right, "Alarm", "", new Vector2(22, -68), new Vector2(325, 30), 22, Amber);
             var track = Box("AlarmTrack", right, new Vector2(22, -112), new Vector2(325, 10), new Color(.15f, .23f, .25f), new Vector2(0, 1));
             _alarmFill = Box("AlarmFill", track, Vector2.zero, new Vector2(325, 10), Amber, new Vector2(0, 1)).GetComponent<Image>();
-            var bottom = Box("ControlsPanel", _hud.transform, new Vector2(40, 34), new Vector2(1180, 74), Panel, new Vector2(0, 0));
+            var bottom = Box("ControlsPanel", _hud.transform, new Vector2(40, 34), new Vector2(1180, 74), HudGlass, new Vector2(0, 0));
             _status = Label(bottom, "MissionStatus", "", new Vector2(20, -10), new Vector2(1140, 25), 21, Paper);
             _contextHint = Label(bottom, "ContextHint", "", new Vector2(20, -39), new Vector2(1140, 25), 20, Muted);
-            var alert = Box("DetectionBanner", _hud.transform, new Vector2(0, -210), new Vector2(560, 54), new Color(.55f, .12f, .1f, .92f), new Vector2(.5f, 1));
+            var alert = Box("DetectionBanner", _hud.transform, new Vector2(0, -158), new Vector2(560, 54), new Color(.55f, .12f, .1f, .92f), new Vector2(.5f, 1));
             _detectionPanel = alert.GetComponent<Image>();
             _detection = Label(alert, "DetectionText", "DETECTADO · BUSCA COBERTURA", new Vector2(0, 0), new Vector2(560, 54), 24, Color.white);
             _detection.alignment = TextAnchor.MiddleCenter;
             _detectionPanel.gameObject.SetActive(false);
 
 
-            _menu = Box("MissionMenu", root.transform, Vector2.zero, Vector2.zero, new Color(.022f, .034f, .041f, .89f), new Vector2(.5f, .5f)).gameObject;
+            _menu = Box("MissionMenu", root.transform, Vector2.zero, Vector2.zero, new Color(.005f, .018f, .021f, .68f), new Vector2(.5f, .5f)).gameObject;
             Stretch(_menu.GetComponent<RectTransform>());
             var board = Box("OperationsBoard", _menu.transform, Vector2.zero, new Vector2(1440, 820), Ink, new Vector2(.5f, .5f));
+            var border = Box("BoardTop", board, Vector2.zero, new Vector2(1440, 3), Teal, new Vector2(0, 1));
+            border.GetComponent<Image>().raycastTarget = false;
             var rail = Box("DossierIndex", board, Vector2.zero, new Vector2(390, 820), Panel, new Vector2(0, 1));
-            Label(rail, "Brand", "OPERATION\nHEIST", new Vector2(36, -39), new Vector2(320, 122), 50, Paper).fontStyle = FontStyle.Bold;
+            Label(rail, "Brand", "OPERATION\nHEIST", new Vector2(36, -43), new Vector2(320, 122), 52, Paper).fontStyle = FontStyle.Bold;
             Box("IndexRule", rail, new Vector2(36, -180), new Vector2(318, 3), Teal, new Vector2(0, 1));
             Label(rail, "IndexTitle", "CONTRATOS", new Vector2(36, -209), new Vector2(318, 31), 19, Amber);
             foreach (var contract in CampaignContract.All)
@@ -194,6 +202,7 @@ namespace OperationHeist.UI
             _title = Label(sheet, "Title", "", new Vector2(52, -90), new Vector2(960, 81), 64, Paper);
             _title.fontStyle = FontStyle.Bold;
             _body = Label(sheet, "Description", "", new Vector2(56, -209), new Vector2(925, 170), 27, Paper);
+            BuildRouteCard(sheet);
             _body.lineSpacing = 1.15f;
             _missionNote = Label(sheet, "MissionNote", "", new Vector2(56, -394), new Vector2(616, 106), 22, Muted);
             _missionNote.lineSpacing = 1.2f;
@@ -216,13 +225,41 @@ namespace OperationHeist.UI
             _primary = ActionButton(sheet, "PrimaryAction", "PRÁCTICA INDIVIDUAL", new Vector2(417, -680), new Vector2(280, 65), Panel, OnPrimary);
             _primaryLabel = _primary.GetComponentInChildren<Text>();
             _restart = ActionButton(sheet, "Restart", "REINICIAR", new Vector2(716, -680), new Vector2(274, 65), Panel, () => { PlayerPrefs.Save(); mission?.RestartMission(); });
-            _coop = ActionButton(sheet, "Coop", "COOPERATIVO LAN", new Vector2(716, -680), new Vector2(274, 65),
+            _coop = ActionButton(sheet, "Coop", "COOPERATIVO ONLINE", new Vector2(716, -680), new Vector2(274, 65),
                 Panel, () => SceneManager.LoadScene(CurrentContract.CoopScene));
             Label(sheet, "MenuHint", "Tab / flechas para navegar  ·  Enter para confirmar", new Vector2(56, -769), new Vector2(580, 26), 19, Muted);
             var resolution = ActionButton(sheet, "Resolution", "", new Vector2(716, -757), new Vector2(274, 40), Panel, CycleResolution);
             _resolutionLabel = resolution.GetComponentInChildren<Text>();
             _resolutionLabel.fontSize = 19;
             resolution.gameObject.SetActive(!Application.isEditor);
+        }
+
+        void BuildRouteCard(Transform sheet)
+        {
+            var topLeft = new Vector2(0, 1);
+            _routeCard = Box("RouteCard", sheet, new Vector2(603, -171), new Vector2(387, 207),
+                new Color(.075f, .12f, .123f), topLeft);
+            Label(_routeCard, "RouteCardTitle", "PASO LATERAL · REGISTRO OPCIONAL", new Vector2(18, -12),
+                new Vector2(350, 25), 19, Paper);
+            var drawing = Box("RouteDrawing", _routeCard, new Vector2(18, -44), new Vector2(351, 116), Ink, topLeft);
+            for (int x = 17; x < 351; x += 22)
+                Box("GridX", drawing, new Vector2(x, 0), new Vector2(1, 116), Panel, topLeft);
+            for (int y = 13; y < 116; y += 22)
+                Box("GridY", drawing, new Vector2(0, -y), new Vector2(351, 1), Panel, topLeft);
+
+            Box("MainAccess", drawing, new Vector2(45, -57), new Vector2(260, 3), Muted, topLeft);
+            var serviceRoute = Rect("ServiceAccess", drawing);
+            serviceRoute.anchorMin = serviceRoute.anchorMax = serviceRoute.pivot = new Vector2(.5f, .5f);
+            serviceRoute.anchoredPosition = Vector2.zero;
+            serviceRoute.sizeDelta = new Vector2(351, 116);
+            Box("ServiceLink", serviceRoute, new Vector2(78, -29), new Vector2(194, 3), Teal, topLeft);
+            Box("ServiceEntry", serviceRoute, new Vector2(78, -29), new Vector2(3, 30), Teal, topLeft);
+            Box("ServiceReturn", serviceRoute, new Vector2(269, -29), new Vector2(3, 30), Teal, topLeft);
+            Box("EntryMarker", drawing, new Vector2(38, -53), new Vector2(11, 11), Paper, topLeft);
+            Box("InteriorMarker", drawing, new Vector2(302, -53), new Vector2(11, 11), Amber, topLeft);
+            Label(drawing, "EntryLabel", "ENTRADA", new Vector2(14, -73), new Vector2(99, 25), 15, Paper);
+            Label(drawing, "InteriorLabel", "INTERIOR", new Vector2(267, -73), new Vector2(80, 25), 15, Amber);
+            _routeName = Label(_routeCard, "RouteName", "", new Vector2(18, -174), new Vector2(350, 26), 20, Teal);
         }
 
         CampaignContract CurrentContract => CampaignContract.ForScene(mission.gameObject.scene.name) ??
@@ -325,7 +362,7 @@ namespace OperationHeist.UI
         void SaveReward()
         {
             if (_attempt != System.Guid.Empty && !_rewardSaved)
-                _rewardSaved = _progress.TryReward(CurrentContract, _attempt, mission.PeakAlarmLevel, mission.RemainingSeconds, out _reward, _expert);
+                _rewardSaved = _progress.TryReward(CurrentContract, _attempt, mission.PeakAlarmLevel, mission.RemainingSeconds, out _reward, _expert, mission.IntelRecovered);
         }
 
         void OnPrimary()
@@ -406,6 +443,11 @@ namespace OperationHeist.UI
             if (mission.Phase == MissionPhase.Won) SaveReward();
 
             CampaignContract contract = CurrentContract;
+            bool showRoutes = mission.Phase == MissionPhase.Briefing;
+            _routeCard.gameObject.SetActive(showRoutes);
+            _body.rectTransform.sizeDelta = new Vector2(showRoutes ? 515 : 925, 170);
+            _routeName.text = CampaignAnnex.RouteName(contract) +
+                (CampaignAnnex.RouteIsEast(contract) ? " · ala este" : " · ala oeste");
             _contract.text = contract.Title.ToUpperInvariant();
             foreach (var entry in CampaignContract.All)
             {
@@ -434,7 +476,7 @@ namespace OperationHeist.UI
                     _missionNote.text = _progress.IsUnlocked(contract)
                         ? "WASD / flechas para moverte · Ctrl para agacharte · E para interactuar\nQ para defenderte · G para soltar · Esc para pausar"
                         : (_progress.Available ? $"Completa {contract.Previous?.Title} en campaña para abrir este golpe."
-                            : "El perfil no está disponible. Puedes entrar en práctica o LAN.");
+                            : "El perfil no está disponible. Puedes entrar en práctica o en cooperativo online.");
                     bool unlocked = _progress.IsUnlocked(contract);
                     _roleAction.gameObject.SetActive(unlocked);
                     _difficultyAction.gameObject.SetActive(unlocked);
@@ -454,6 +496,7 @@ namespace OperationHeist.UI
                     _phaseTag.text = campaignComplete ? "CAMPAÑA COMPLETADA" : "CONTRATO COMPLETADO";
                     _title.text = "Extracción confirmada";
                     _body.text = $"{mission.StatusMessage}\n\nBotín asegurado: {mission.DepositedCount} / {mission.RequiredLoot}  ·  Tiempo restante: {seconds / 60:00}:{seconds % 60:00}";
+                    if (mission.IntelRecovered) _body.text += "\nRegistro de servicio recuperado.";
                     if (_attempt != System.Guid.Empty)
                     {
                         _missionNote.text = _rewardSaved ? $"+{_reward.Credits} CR  /  +{_reward.Experience} XP" : "El premio está pendiente de guardado.";
@@ -552,7 +595,9 @@ namespace OperationHeist.UI
             var rect = Rect(name, parent);
             rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
             rect.anchoredPosition = position; rect.sizeDelta = size;
-            rect.gameObject.AddComponent<Image>().color = color;
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
             return rect;
         }
         Text Label(Transform parent, string name, string content, Vector2 position, Vector2 size, int fontSize, Color color)
@@ -571,7 +616,9 @@ namespace OperationHeist.UI
         {
             var rect = Box(name, parent, position, size, color, new Vector2(0, 1));
             var button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = rect.GetComponent<Image>();
+            var graphic = rect.GetComponent<Image>();
+            graphic.raycastTarget = true;
+            button.targetGraphic = graphic;
             var colors = button.colors;
             colors.normalColor = Color.white;
             colors.highlightedColor = color == Amber ? new Color(1.03f, 1.02f, .92f) : new Color(1.2f, 1.3f, 1.35f);
@@ -581,7 +628,12 @@ namespace OperationHeist.UI
             var label = Label(rect, "Label", caption, Vector2.zero, size, 24, Color.white);
             label.alignment = TextAnchor.MiddleCenter;
             if (color == Amber) label.color = Ink;
-            button.onClick.AddListener(action);
+            button.onClick.AddListener(() =>
+            {
+                if (_menuAudio == null) _menuAudio = ContractSfx.CreateSource(gameObject, false);
+                _menuAudio.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Latch), .26f);
+                action();
+            });
             _navigation.Add(button);
             return button;
         }

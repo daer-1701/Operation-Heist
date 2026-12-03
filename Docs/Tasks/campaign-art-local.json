@@ -17,8 +17,12 @@
     "Docs/AssetManifest.csv",
     "Docs/Progress.md",
     "Assets/03_Materials/CampaignArt/**",
-    "Assets/03_Materials/CampaignArt.meta"
+    "Assets/03_Materials/CampaignArt.meta",
+    "Docs/ArtProductionPlan.md",
+    "Docs/QA/CampaignArt-2026-11-26/**",
+    "Assets/05_Textures/Codex/CampaignArt/**",
+    "Assets/05_Textures/Codex/CampaignArt.meta"
   ],
   "startedAt": "2026-11-24",
-  "prompt": "Instalar Hunyuan3D en entorno local aislado, auditar FBX existentes y producir y validar modelos originales para la campaña. Conservar originales y reservar integración de gameplay para su responsable."
+  "prompt": "Preparar el entorno local de arte. Auditar el inventario de cinco capítulos y producir modelos, rigs, texturas y clips originales de CampaignArt, conservando los recursos previos. El chat de jugabilidad monta los visuales en escenas y prefabs que controlan el juego."
 }

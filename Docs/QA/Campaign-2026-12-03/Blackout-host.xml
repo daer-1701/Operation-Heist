@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="159,0043133">
+  <test-suite type="TestSuite" id="1109" name="Operation Heist" fullname="Operation Heist" runstate="Runnable" testcasecount="82" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="159.004313" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1103" name="OperationHeist.Player.PlayModeTests.dll" fullname="D:/ae/OH-Campaign-20261203/Library/ScriptAssemblies/OperationHeist.Player.PlayModeTests.dll" runstate="Runnable" testcasecount="82" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="158.985647" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10984" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1104" name="OperationHeist" fullname="OperationHeist" runstate="Runnable" testcasecount="82" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="158.983865" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1105" name="Tests" fullname="OperationHeist.Tests" runstate="Runnable" testcasecount="82" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="158.982009" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CampaignChapterTests" fullname="OperationHeist.Tests.CampaignChapterTests" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="158.976159" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="BlackoutReplicatesPanelsLightingAndTeamExtraction" fullname="OperationHeist.Tests.CampaignChapterTests.BlackoutReplicatesPanelsLightingAndTeamExtraction" methodname="BlackoutReplicatesPanelsLightingAndTeamExtraction" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="479021642" result="Passed" start-time="2026-12-03 12:24:46Z" end-time="2026-12-03 12:27:25Z" duration="158.953300" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Saving results to: C:/Users/Usuariocc/AppData/LocalLow/DefaultCompany/Operation Heist\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

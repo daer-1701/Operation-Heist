@@ -33,3 +33,19 @@ Se reserva también Assets/03_Materials/CampaignArt y su .meta para el vidrio or
 ## Capítulos jugables y tablero de campaña — 26 noviembre 2026
 
 Responsable: Codex en el chat principal. El registro campaign-gameplay amplía su reserva a las seis escenas nuevas de los capítulos 3–5, configuración de escenas del build, control de objetivos, su conversión LAN, interfaz y pruebas. La producción de modelos pertenece al chat de arte. Las escenas nuevas se generan en una copia aislada y se trasladan con sus metadatos.
+
+## Personajes y animación de campaña — 26 noviembre 2026
+
+Codex en el chat de arte prepara el entorno local, el inventario de faltantes, las referencias, los recursos visuales y clips de CampaignArt. Las rutas de producción figuran en campaign-art-local. El chat de jugabilidad conserva escenas, raíces de prefab, colisiones, scripts, cámaras y red. Puede montar el arte ya disponible mientras se prepara el nuevo. Ambos registran recursos montados, anclajes y trabajo pendiente.
+
+## Ampliación jugable, interfaz y sonido — 3 de diciembre de 2026
+
+Responsable: Codex en el chat de jugabilidad. Se añaden a la reserva de campaign-gameplay CampaignAnnex, ContractIntel y ContractSfx en Player, los scripts de HUD y movimiento, los controladores locales y LAN de misión y botín, y las pruebas CampaignChapterTests y CampaignProgressTests. Las rutas usan geometría procedural y materiales existentes. Se montan al cargar los contratos y las pruebas corren en copias aisladas. La producción de modelos nuevos permanece en campaign-art-local.
+
+## Salas online por código — 3 de diciembre de 2026
+
+Codex en el chat de conexión online reserva [online-room-code](Tasks/online-room-code.json). Tras las pruebas de jugabilidad, la reserva recibe NetworkSessionHud, LocalMissionPresenter y la documentación de red para integrar la conexión online sobre los cambios comprobados. El chat de jugabilidad conserva los scripts de misión y su build se ejecuta en su propia copia.
+
+## Señalética física — 3 de diciembre de 2026
+
+Codex en jugabilidad reserva WorldSignage, CampaignAnnex, CampaignChapterTests y el informe de entrega. Las placas se montan en los diez contratos desde sus textos existentes. El montaje de personajes conserva su reserva de arte.

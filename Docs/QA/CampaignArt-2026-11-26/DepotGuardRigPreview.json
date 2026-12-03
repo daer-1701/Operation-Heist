@@ -1,0 +1,11 @@
+{
+  "vertices": 6371,
+  "unbound": 0,
+  "heightMeters": 1.77,
+  "method": "Blender automatic bone heat on draft mesh",
+  "maxSampleDisplacementMeters": {
+    "DepotGuardIdle": 0.0,
+    "DepotGuardLook": 0.08930961189155595,
+    "DepotGuardWalk": 0.5872403050807603
+  }
+}

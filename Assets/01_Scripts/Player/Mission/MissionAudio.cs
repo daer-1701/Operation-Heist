@@ -29,10 +29,10 @@ namespace OperationHeist.Player
             _source.playOnAwake = false;
             _source.spatialBlend = 0;
             _source.volume = .3f;
-            _pickup = Tone("OH_Pickup_Synthesis", 620, 930, .12f);
-            _deposit = Tone("OH_Deposit_Synthesis", 440, 880, .28f);
+            _pickup = ContractSfx.Get(ContractSfx.Cue.Bundle);
+            _deposit = ContractSfx.Get(ContractSfx.Cue.Chime);
             _alert = Tone("OH_Alert_Synthesis", 680, 420, .35f);
-            _critical = Tone("OH_Critical_Synthesis", 520, 140, .4f);
+            _critical = ContractSfx.Get(ContractSfx.Cue.Alarm);
             _clock = Tone("OH_Clock_Synthesis", 980, 740, .07f);
             _victory = Phrase("OH_Victory_Synthesis", (523f, .14f), (659f, .14f), (784f, .22f));
             _failure = Phrase("OH_Failure_Synthesis", (311f, .18f), (196f, .18f), (98f, .28f));
@@ -65,6 +65,7 @@ namespace OperationHeist.Player
         private void OnInteracted(IInteractable target)
         {
             if (target is LootItem item && item.Carrier == mission.Carrier) Play(_pickup);
+            else if (target is ContractIntel) Play(_deposit);
         }
         private void OnChanged()
         {
@@ -150,7 +151,7 @@ namespace OperationHeist.Player
         private void OnDestroy()
         {
             Unsubscribe();
-            foreach (var clip in new[] { _pickup, _deposit, _alert, _critical, _clock, _victory, _failure })
+            foreach (var clip in new[] { _alert, _clock, _victory, _failure })
                 if (clip != null) Destroy(clip);
         }
     }

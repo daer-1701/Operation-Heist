@@ -1,0 +1,6 @@
+Initialize engine version: 6000.5.6f1 (0e0577a1a2ac)
+DEPOT_GUARD_MOTION_OK DepotGuardIdle 3,200s 30fps loop=0,000000m exampleDisplacement=0,0095m
+DEPOT_GUARD_MOTION_OK DepotGuardWalk 1,133s 30fps loop=0,000000m exampleDisplacement=0,3109m
+DEPOT_GUARD_MOTION_OK DepotGuardLook 2,600s 30fps loop=0,000000m exampleDisplacement=0,0209m
+DEPOT_GUARD_HUMANOID_OK mapped=21
+DEPOT_GUARD_SKIN_OK bones=21 vertices=6371 maxDisplacement=0,6027m

@@ -28,6 +28,91 @@ namespace OperationHeist.Tests
         }
 
         [UnityTest]
+        public IEnumerator ServiceRoutesAreWalkableInEveryContractAndRespectTheFirstControl()
+        {
+            var cases = new[]
+            {
+                (CampaignContract.Depot, -14f, -12f, 12f, false),
+                (CampaignContract.Bank, -7.6f, -6f, 0f, false),
+                (CampaignContract.Museum, 20f, -15f, 3f, true),
+                (CampaignContract.Blackout, 20f, -15f, 6f, true),
+                (CampaignContract.Finale, -20f, -15f, 1f, true)
+            };
+            foreach (var (contract, wallX, entryZ, returnZ, gated) in cases)
+            foreach (string sceneName in new[] { contract.Scene, contract.CoopScene })
+            {
+                yield return SceneManager.LoadSceneAsync(sceneName);
+                yield return null;
+                var annex = GameObject.Find("Ampliación de operaciones");
+                Assert.That(annex, Is.Not.Null, sceneName);
+                var signs = Object.FindObjectsByType<TextMesh>()
+                    .Where(text => text.gameObject.scene.name == sceneName && !string.IsNullOrWhiteSpace(text.text)).ToArray();
+                Assert.That(signs.Length, Is.GreaterThan(5), sceneName);
+                foreach (var text in signs)
+                {
+                    Assert.That(text.transform.Find("Placa de señalización"), Is.Not.Null, text.text);
+                    Assert.That(text.GetComponentsInChildren<Collider>(), Is.Empty, text.text);
+                }
+
+                float sign = Mathf.Sign(wallX);
+                var entrance = new Vector3(wallX - sign * 1.1f, 0, entryZ);
+                var routeStart = new Vector3(wallX + sign * 2, 0, entryZ);
+                var routeEnd = new Vector3(wallX + sign * 2, 0, returnZ);
+                var interior = new Vector3(wallX - sign * 1.1f, 0, returnZ);
+                Physics.SyncTransforms();
+                Assert.That(PathBlocked(entrance, routeStart), Is.False, sceneName + " portal de entrada");
+                Assert.That(PathBlocked(routeEnd, interior), Is.False, sceneName + " portal de retorno");
+                Assert.That(PathBlocked(routeStart, routeEnd), Is.EqualTo(gated), sceneName + " estado de acceso");
+                if (gated)
+                {
+                    Object.FindObjectsByType<MissionControl>().Single(control => control.Step == 0).ApplyProgress(1);
+                    Physics.SyncTransforms();
+                    Assert.That(PathBlocked(routeStart, routeEnd), Is.False, sceneName + " compuerta abierta");
+                }
+
+                var ground = Vector3.Lerp(routeStart, routeEnd, .5f) + Vector3.up * .5f;
+                Assert.That(Physics.Raycast(ground, Vector3.down, out var hit, .75f), Is.True, sceneName + " suelo");
+                Assert.That(hit.collider.transform.IsChildOf(annex.transform), Is.True, sceneName);
+                if (sceneName == contract.Scene &&
+                    !string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("OH_SIGNAGE_CAPTURE")))
+                {
+                    var target = contract.Number switch
+                    {
+                        1 => signs.Single(text => text.text == "EXTRACCIÓN"),
+                        2 => signs.Single(text => text.text.StartsWith("ACCESO  ")),
+                        3 => signs.Single(text => text.text.StartsWith("ABRE")),
+                        _ => annex.GetComponentsInChildren<TextMesh>().First()
+                    };
+                    var camera = Object.FindAnyObjectByType<LocalMission>().Player.PlayerCamera.transform;
+                    var oldPosition = camera.position;
+                    var oldRotation = camera.rotation;
+                    var canvases = Object.FindObjectsByType<Canvas>().Where(canvas => canvas.enabled).ToArray();
+                    foreach (var canvas in canvases) canvas.enabled = false;
+                    camera.position = target.transform.position - target.transform.forward * 2.45f -
+                        Vector3.up * .19f + target.transform.right * .23f;
+                    camera.LookAt(target.transform.position);
+                    yield return SecuritySystemsTests.CaptureHud(contract.Id + "-senalizacion");
+                    camera.SetPositionAndRotation(oldPosition, oldRotation);
+                    foreach (var canvas in canvases) canvas.enabled = true;
+                }
+                if (sceneName == contract.CoopScene)
+                {
+                    var session = Object.FindAnyObjectByType<HeistNetworkSession>();
+                    Assert.That(session, Is.Not.Null, sceneName);
+                    Object.Destroy(session.gameObject);
+                    yield return null;
+                }
+            }
+        }
+
+        private static bool PathBlocked(Vector3 start, Vector3 end)
+        {
+            Vector3 movement = end - start;
+            return Physics.CapsuleCast(start + Vector3.up * .48f, start + Vector3.up * 1.46f, .31f,
+                movement.normalized, movement.magnitude, ~0, QueryTriggerInteraction.Ignore);
+        }
+
+        [UnityTest]
         public IEnumerator BankCamerasRestartWhileAccessRemainsOpen()
         {
             yield return SceneManager.LoadSceneAsync(CampaignContract.Bank.Scene);
@@ -87,6 +172,11 @@ namespace OperationHeist.Tests
                 if (contract == CampaignContract.Blackout)
                     Assert.That(GameObject.Find("Iluminación de emergencia"), Is.Not.Null);
 
+                var intel = Object.FindAnyObjectByType<ContractIntel>();
+                Aim(capsule, camera, intel.Target, CampaignAnnex.RouteIsEast(contract) ? Vector3.left : Vector3.right);
+                Assert.That(actor.TryInteract(), Is.True, contract.Title + " registro opcional");
+                Assert.That(mission.IntelRecovered, Is.True);
+
                 var terminal = Object.FindAnyObjectByType<ExtractionPoint>().GetComponent<Collider>();
                 foreach (var loot in Object.FindObjectsByType<LootItem>())
                 {
@@ -129,6 +219,14 @@ namespace OperationHeist.Tests
                     session.Depot.UseControlServerRpc(control.Step);
                 }
                 Assert.That(session.Depot.CurrentInstruction, Is.Null, contract.Title);
+                session.Depot.RecoverIntelServerRpc();
+                Assert.That(session.Depot.IntelRecovered, Is.False, "rechaza el registro fuera de alcance");
+                var intel = Object.FindAnyObjectByType<ContractIntel>();
+                var fromInterior = CampaignAnnex.RouteIsEast(contract) ? Vector3.left : Vector3.right;
+                Aim(capsule, camera, intel.Target, fromInterior);
+                session.Depot.RecoverIntelServerRpc();
+                Assert.That(session.Depot.IntelRecovered, Is.True);
+                Assert.That(session.Depot.Deposited, Is.Zero, "el registro no sustituye el botín obligatorio");
                 foreach (var loot in Object.FindObjectsByType<NetworkLootItem>())
                 {
                     Aim(capsule, camera, loot.GetComponent<Collider>(), Vector3.back);
@@ -207,6 +305,13 @@ namespace OperationHeist.Tests
                 }
                 Assert.That(GameObject.Find("Iluminación de emergencia"), Is.Not.Null);
                 Assert.That(GameObject.Find("Iluminación normal"), Is.Null);
+
+                var intel = Object.FindAnyObjectByType<ContractIntel>();
+                if (!host) MoveNetworkAgent(capsule, camera, intel.Target, Vector3.left);
+                yield return ConfirmClientReach(host, sync, "optional-intel", partner, intel.Target);
+                if (!host) mission.RecoverIntelServerRpc();
+                yield return Until(() => mission.IntelRecovered && !intel.gameObject.activeSelf, "optional intel replicated");
+                Assert.That(mission.Deposited, Is.Zero);
 
                 var loot = Object.FindObjectsByType<NetworkLootItem>().OrderBy(item => item.DisplayName).ToArray();
                 var terminal = mission.Terminal;

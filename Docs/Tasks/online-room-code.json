@@ -1,0 +1,30 @@
+{
+  "id": "online-room-code",
+  "owner": "codex",
+  "status": "completed",
+  "mode": "edit",
+  "allowedPaths": [
+    "Assets/01_Scripts/Network/HeistNetworkSession.cs",
+    "Assets/01_Scripts/Network/OperationHeist.Network.asmdef",
+    "Assets/01_Scripts/Network/NetworkSessionHud.cs",
+    "Assets/01_Scripts/UI/LocalMissionPresenter.cs",
+    "Assets/01_Scripts/Tests/PlayMode/CoopDepotLanTests.cs",
+    "Packages/manifest.json",
+    "Packages/packages-lock.json",
+    "Builds/Online-2026-12-03/**",
+    "Builds/OperationHeist-Online-Windows-x64-2026-12-03.zip",
+    "Docs/Coordination.md",
+    "Docs/Network.md",
+    "Docs/NetworkContract.md",
+    "Docs/Architecture.md",
+    "Docs/FullGamePlan.md",
+    "Docs/QA/Online-2026-12-03/**",
+    "README.md",
+    "Docs/Tasks/online-room-code.json",
+    "Docs/Progress.md"
+  ],
+  "startedAt": "2026-12-03",
+  "prompt": "Reemplazar el acceso cooperativo por IP con salas online por código. Coordinar la integración del HUD con el chat de jugabilidad y verificar Unity en una copia independiente.",
+  "finishedAt": "2026-12-03",
+  "review": "Regresión 78 aprobadas y cero fallos. Relay aprobado en dos procesos de una PC. Build Windows x64 arrancado y empaquetado."
+}

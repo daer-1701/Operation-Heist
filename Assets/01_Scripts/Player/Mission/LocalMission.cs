@@ -21,6 +21,8 @@ namespace OperationHeist.Player
         [SerializeField] private int requiredLoot = 3;
         [SerializeField] private MissionControl[] controls;
         private int _controlProgress;
+        private ContractIntel _intel;
+        public bool IntelRecovered { get; private set; }
         private InputAction _pause;
         private InputAction _recover;
         private readonly MissionAlarm _alarm = new();
@@ -79,6 +81,7 @@ namespace OperationHeist.Player
         private void OnDestroy() { _pause?.Dispose(); _recover?.Dispose(); UnbindHealth(); _reinforcements?.Dispose(); _navigation?.Dispose(); }
         private void Start()
         {
+            _intel = CampaignAnnex.Install(gameObject.scene, controls);
             if (carrier != null) carrier.Configure(this);
             ResolveRefs();
             BindHealth();
@@ -335,6 +338,15 @@ namespace OperationHeist.Player
             var point = interactor.FocusedInteractable as ExtractionPoint;
             return point != null && point.Mission == this && interactor.CanInteractWith(point);
         }
+        internal void RecoverIntel(ContractIntel intel)
+        {
+            if (intel != _intel || IntelRecovered || Phase != MissionPhase.Playing) return;
+            IntelRecovered = true;
+            intel.SetRecovered(true);
+            StatusMessage = "Registro opcional recuperado. Se acredita al evacuar.";
+            Changed?.Invoke();
+        }
+
         public bool TryDeposit(LootCarrier actor)
         {
             if (!AtExtraction(actor) || !actor.IsCarrying || DepositedCount >= RequiredLoot) return false;

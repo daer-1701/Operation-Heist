@@ -8,6 +8,7 @@ namespace OperationHeist.Player
         [SerializeField] private int step;
         [SerializeField] private string action;
         [SerializeField] private GameObject barrier;
+        [SerializeField] private GameObject sideGate;
         [SerializeField] private GameObject normalLighting;
         [SerializeField] private GameObject emergencyLighting;
         [SerializeField] private Transform[] lids;
@@ -29,6 +30,8 @@ namespace OperationHeist.Player
             emergencyLighting = emergency;
         }
 
+        public void ConfigureSideGate(GameObject gate) => sideGate = gate;
+
         public void ConfigureLids(Transform[] covers) => lids = covers;
 
         private void Awake()
@@ -40,8 +43,18 @@ namespace OperationHeist.Player
 
         public void ApplyProgress(int progress)
         {
+            bool opening = !_completed && step < progress;
             _completed = step < progress;
+            if (opening && Application.isPlaying)
+            {
+                ContractSfx.At(ContractSfx.Cue.Relay, transform.position, .28f);
+                if (barrier != null)
+                    ContractSfx.At(ContractSfx.Cue.Slide, barrier.transform.position, .34f);
+                if (sideGate != null)
+                    ContractSfx.At(ContractSfx.Cue.Slide, sideGate.transform.position, .34f);
+            }
             if (barrier != null) barrier.SetActive(!_completed);
+            if (sideGate != null) sideGate.SetActive(!_completed);
             if (normalLighting != null) normalLighting.SetActive(!_completed);
             if (emergencyLighting != null) emergencyLighting.SetActive(_completed);
             if (_closedLids != null)

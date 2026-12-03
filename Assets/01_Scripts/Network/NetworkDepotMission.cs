@@ -1,3 +1,4 @@
+using System;
 using OperationHeist.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -23,11 +24,17 @@ namespace OperationHeist.Network
 
         private readonly NetworkVariable<MissionPhase> _phase = new(MissionPhase.Briefing);
         private readonly NetworkVariable<int> _deposited = new();
+        private readonly NetworkVariable<CampaignPayout> _payout = new();
+        private Guid _campaignAttempt;
+        private int _peakAlarm;
         private readonly NetworkVariable<int> _seconds = new(300);
         private readonly NetworkVariable<int> _alarmPercent = new();
         private readonly NetworkVariable<int> _wires = new();
         private readonly NetworkVariable<int> _breakers = new();
         private readonly NetworkVariable<int> _controlProgress = new();
+        private readonly NetworkVariable<bool> _intelRecovered = new();
+        private ContractIntel _intel;
+        public bool IntelRecovered => _intelRecovered.Value;
         private NetworkList<ulong> _readyAgents;
         private readonly NetworkVariable<bool> _vaultOpen = new();
         private readonly NetworkVariable<ulong> _vaultRequester = new(NoVaultRequester);
@@ -67,6 +74,7 @@ namespace OperationHeist.Network
         private Quaternion _innerGuardRotation;
 
         public MissionPhase Phase => _phase.Value;
+        public CampaignPayout Payout => _payout.Value;
         public int Deposited => _deposited.Value;
         public int Required => dossiers.Length;
         public int Seconds => _seconds.Value;
@@ -111,6 +119,7 @@ namespace OperationHeist.Network
         {
             _readyAgents = new NetworkList<ulong>();
             _levelScene = gameObject.scene;
+            _intel = CampaignAnnex.Install(_levelScene, controls);
             _guardPosition = guard.transform.position;
             _guardRotation = guard.transform.rotation;
             if (innerGuard != null)
@@ -134,6 +143,9 @@ namespace OperationHeist.Network
             _reinforcements?.Dispose();
             _reinforcements = new GuardReinforcements(guard, _navigation, transform);
             _reinforcements.Reset();
+            _intelRecovered.OnValueChanged += ApplyIntel;
+            if (IsServer) _intelRecovered.Value = false;
+            ApplyIntel(false, _intelRecovered.Value);
             _controlProgress.OnValueChanged += ApplyControls;
             if (IsServer) _controlProgress.Value = 0;
             ApplyControls(0, _controlProgress.Value);
@@ -153,6 +165,9 @@ namespace OperationHeist.Network
                 ApplyVault(false, _vaultOpen.Value);
             }
             if (!IsServer) return;
+            _campaignAttempt = Guid.Empty;
+            _peakAlarm = 0;
+            _payout.Value = default;
             _phase.Value = MissionPhase.Briefing;
             _deposited.Value = 0;
             _remaining = duration;
@@ -168,6 +183,8 @@ namespace OperationHeist.Network
         public override void OnNetworkDespawn()
         {
             if (IsServer) NetworkManager.OnClientDisconnectCallback -= RemoveReadyAgent;
+            _intelRecovered.OnValueChanged -= ApplyIntel;
+            ApplyIntel(_intelRecovered.Value, false);
             _controlProgress.OnValueChanged -= ApplyControls;
             ApplyControls(0, 0);
             if (IsBank)
@@ -285,9 +302,15 @@ namespace OperationHeist.Network
 
         public Vector3 SpawnPosition(int slot) => spawnPoint + Vector3.right * ((slot - 1.5f) * 1.1f);
 
-        public bool StartMission()
+        public bool StartMission(bool campaign = false)
         {
             if (!IsSpawned || !IsHost || Phase != MissionPhase.Briefing) return false;
+            if (campaign)
+            {
+                var contract = CampaignContract.ForScene(_levelScene.name);
+                if (!CampaignProgress.OpenLocal().IsUnlocked(contract)) return false;
+                _campaignAttempt = Guid.NewGuid();
+            }
             _phase.Value = MissionPhase.Playing;
             return true;
         }
@@ -350,6 +373,7 @@ namespace OperationHeist.Network
         {
             _alarmPercent.Value = Mathf.RoundToInt(_alarm.Value * 100f);
             _alarmLevel.Value = _alarm.Level;
+            _peakAlarm = Mathf.Max(_peakAlarm, _alarm.Level);
             _emergency.Value = _alarm.Lockdown ? Mathf.CeilToInt(_alarm.EscapeRemaining) : 0;
         }
 
@@ -366,6 +390,20 @@ namespace OperationHeist.Network
                 !DefenseState.TryHit(actor.transform, actor.EyePosition, direction, out var hit) ||
                 hit != GetGuard(guardId) || !defense.TryUse(hit)) return false;
             RaiseAlarm(.15f); return true;
+        }
+
+        private void ApplyIntel(bool _, bool recovered)
+        {
+            if (_intel != null) _intel.SetRecovered(recovered);
+        }
+
+        [ServerRpc(RequireOwnership = false)]
+        public void RecoverIntelServerRpc(ServerRpcParams rpc = default)
+        {
+            if (Phase != MissionPhase.Playing || _intel == null || IntelRecovered ||
+                !NetworkLootItem.TryGetActor(NetworkManager, rpc.Receive.SenderClientId, out var actor) ||
+                !actor.CanReach(_intel.Target, NetworkLootInteractor.ServerReach)) return;
+            _intelRecovered.Value = true;
         }
 
         internal bool TryDeposit(NetworkLootItem loot, NetworkPlayerMotor actor)
@@ -388,7 +426,7 @@ namespace OperationHeist.Network
             {
                 Vector3 extracted = actor.transform.position;
                 extracted.y = zone.center.y;
-                if (zone.Contains(extracted)) _phase.Value = MissionPhase.Won;
+                if (zone.Contains(extracted)) CompleteMission();
                 return;
             }
             foreach (var client in NetworkManager.ConnectedClientsList)
@@ -400,7 +438,56 @@ namespace OperationHeist.Network
                 position.y = zone.center.y;
                 if (teammate.IsDown || !zone.Contains(position)) return;
             }
+            CompleteMission();
+        }
+
+        private void CompleteMission()
+        {
+            if (_campaignAttempt != Guid.Empty)
+                _payout.Value = new CampaignPayout(_campaignAttempt, _peakAlarm, Mathf.FloorToInt(_remaining), IntelRecovered);
             _phase.Value = MissionPhase.Won;
+        }
+    }
+
+    public struct CampaignPayout : INetworkSerializable, IEquatable<CampaignPayout>
+    {
+        private ulong _attemptLow, _attemptHigh;
+        public int PeakAlarm, Seconds;
+        public bool RecoveredIntel;
+
+        public bool Available => _attemptLow != 0 || _attemptHigh != 0;
+        public Guid Attempt
+        {
+            get
+            {
+                byte[] bytes = new byte[16];
+                BitConverter.GetBytes(_attemptLow).CopyTo(bytes, 0);
+                BitConverter.GetBytes(_attemptHigh).CopyTo(bytes, 8);
+                return new Guid(bytes);
+            }
+        }
+
+        public CampaignPayout(Guid attempt, int alarm, int seconds, bool recoveredIntel)
+        {
+            var bytes = attempt.ToByteArray();
+            _attemptLow = BitConverter.ToUInt64(bytes, 0);
+            _attemptHigh = BitConverter.ToUInt64(bytes, 8);
+            PeakAlarm = alarm;
+            Seconds = seconds;
+            RecoveredIntel = recoveredIntel;
+        }
+
+        public bool Equals(CampaignPayout other) => _attemptLow == other._attemptLow &&
+            _attemptHigh == other._attemptHigh && PeakAlarm == other.PeakAlarm &&
+            Seconds == other.Seconds && RecoveredIntel == other.RecoveredIntel;
+
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref _attemptLow);
+            serializer.SerializeValue(ref _attemptHigh);
+            serializer.SerializeValue(ref PeakAlarm);
+            serializer.SerializeValue(ref Seconds);
+            serializer.SerializeValue(ref RecoveredIntel);
         }
     }
 }

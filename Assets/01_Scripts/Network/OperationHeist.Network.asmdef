@@ -5,6 +5,9 @@
         "OperationHeist.Player",
         "Unity.Netcode.Runtime",
         "Unity.Networking.Transport",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Multiplayer",
         "Unity.InputSystem",
         "UnityEngine.UI"
     ],

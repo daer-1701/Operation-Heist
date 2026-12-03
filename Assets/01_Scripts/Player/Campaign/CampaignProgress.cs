@@ -150,10 +150,10 @@ namespace OperationHeist.Player
             });
         }
 
-        public bool TryReward(CampaignContract contract, Guid attempt, int alarmLevel, float remainingSeconds, out CampaignReward reward, bool expert = false)
+        public bool TryReward(CampaignContract contract, Guid attempt, int alarmLevel, float remainingSeconds, out CampaignReward reward, bool expert = false, bool recoveredIntel = false)
         {
             CampaignReward result = default;
-            bool success = UpdateProfile(() => TryWriteReward(contract, attempt, alarmLevel, remainingSeconds, out result, expert));
+            bool success = UpdateProfile(() => TryWriteReward(contract, attempt, alarmLevel, remainingSeconds, out result, expert, recoveredIntel));
             reward = result;
             return success;
         }
@@ -182,7 +182,7 @@ namespace OperationHeist.Player
             }
         }
 
-        private bool TryWriteReward(CampaignContract contract, Guid attempt, int alarmLevel, float remainingSeconds, out CampaignReward reward, bool expert)
+        private bool TryWriteReward(CampaignContract contract, Guid attempt, int alarmLevel, float remainingSeconds, out CampaignReward reward, bool expert, bool recoveredIntel)
         {
             reward = default;
             if (!IsUnlocked(contract) || attempt == Guid.Empty) return false;
@@ -193,6 +193,7 @@ namespace OperationHeist.Player
             int credits = contract.BasePay + (alarmLevel == 0 ? 100 : 0)
                 - Mathf.Clamp(alarmLevel, 0, 3) * 40 + timeBonus;
             int experience = 50 + (alarmLevel == 0 ? 25 : 0);
+            if (recoveredIntel) credits += 100;
             if (expert) { credits += credits / 4; experience += experience / 4; }
             var next = CopyProfile();
             next.credits = (int)Math.Min(int.MaxValue, (long)next.credits + credits);

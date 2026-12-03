@@ -6,14 +6,14 @@ Actualizado el 26 de noviembre de 2026. El alcance vigente es el juego completo 
 
 Campaña de cinco capítulos: Primer trabajo, Banco central, Sombras del museo, Blackout y El golpe perfecto. Práctica individual y cooperativo privado de hasta cuatro agentes, preparación de contratos, equipamiento/roles, sigilo con consecuencias, objetivos y extracción, recompensas, mejoras y progreso guardado. Todo el contenido del juego será original, con procedencia registrada.
 
-El tablero individual enlaza los cinco contratos y guarda progreso, créditos y equipo. Cada misión cuenta con una variante LAN por IP. El estado de listo, IA, alarma y objetivos se replican. La progresión cooperativa y el modo online por código siguen pendientes. El pulido de los recorridos, la base de operaciones, los objetivos opcionales y la aceptación entre PCs siguen abiertos.
+El tablero individual enlaza los cinco contratos y guarda progreso, créditos y equipo. Cada misión cuenta con una variante cooperativa online por código. El estado de listo, IA, alarma y objetivos se replican. La campaña cooperativa acredita créditos, XP y desbloqueos desde cada perfil local. Quedan la preparación de roles y equipo en cooperativo y la transición entre capítulos en equipo. El pulido de los recorridos, la base de operaciones, los objetivos opcionales y la aceptación entre PCs siguen abiertos.
 
 ## Orden de producción
 
 | Etapa | Trabajo | Evidencia de cierre |
 | --- | --- | --- |
 | 1. Limpieza | Retirar duplicados demostrados y herramientas agotadas; corregir instrucciones contradictorias | Inventario consistente, referencias conservadas y registro de bajas |
-| 2. Sistemas compartidos | IA con sospecha, investigación y búsqueda; alarma escalonada/refuerzos; daño, defensa simple, incapacitación y reanimación; reglas comunes local/LAN | Mecánicas verificadas en contratos reales y en host/cliente |
+| 2. Sistemas compartidos | IA con sospecha, investigación y búsqueda, alarma escalonada y refuerzos, daño, defensa simple, incapacitación y reanimación, reglas comunes en individual y cooperativo | Mecánicas verificadas en contratos reales con anfitrión e invitado |
 | 3. Campaña y preparación | Base/lobby, roles, equipamiento limitado, selección de contratos, resultados y recompensas idempotentes, perfil versionado/guardado atómico | Completar un contrato, guardar, reiniciar y continuar sin duplicar premios |
 | 4. Dos primeros capítulos completos | Tutorial del depósito, entradas alternativas del banco, más objetivos y botín, consecuencias, integración de modelos y balance | Recorridos individuales/cooperativos completos con ritmo medido en playtest |
 | 5. Capítulos 3–5 | Museo con vitrinas/objetivos duales, Blackout con terminales/sabotaje abstracto e instalación final por etapas | Cada capítulo con preparación, ejecución, fallo/victoria, extracción y recompensas |
@@ -23,7 +23,7 @@ Las etapas organizan dependencias; no reducen el resultado a una demo. Validar c
 
 ## Próximo trabajo de implementación
 
-La base compartida incluye navegación, refuerzos, defensa y salud. El trabajo de campaña enlaza los cinco golpes y añade equipo al perfil local. Quedan la base de operaciones, entradas y objetivos alternativos, botín adicional del banco y progresión cooperativa. Validar los cinco recorridos entre PCs y con cuatro agentes. La conexión por código necesita el servicio online del proyecto. El montaje de los modelos y animaciones nuevos se coordina con la reserva de arte.
+La base compartida incluye navegación, refuerzos, defensa y salud. El trabajo de campaña enlaza los cinco golpes y añade equipo al perfil local. Quedan la base de operaciones, rutas principales y objetivos secundarios con más variedad, botín transportable adicional del banco y equipamiento cooperativo. Validar los cinco recorridos entre PCs y con cuatro agentes. La conexión por código necesita el servicio online del proyecto. El montaje de los modelos y animaciones nuevos se coordina con la reserva de arte.
 
 ## Modelos originales y pendientes conservados
 

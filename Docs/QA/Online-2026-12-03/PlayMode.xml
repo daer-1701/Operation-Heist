@@ -1,0 +1,1036 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="84" result="Skipped:Ignored" total="84" passed="78" failed="0" inconclusive="0" skipped="6" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:43:07Z" duration="47,8587939">
+  <test-suite type="TestSuite" id="1112" name="Operation Heist" fullname="Operation Heist" runstate="Runnable" testcasecount="84" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:43:07Z" duration="47.858794" total="84" passed="78" failed="0" inconclusive="0" skipped="6" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1106" name="OperationHeist.Player.PlayModeTests.dll" fullname="D:/ae/OH-Online-20261203/Library/ScriptAssemblies/OperationHeist.Player.PlayModeTests.dll" runstate="Runnable" testcasecount="84" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:43:07Z" duration="47.838745" total="84" passed="78" failed="0" inconclusive="0" skipped="6" asserts="0">
+      <properties>
+        <property name="_PID" value="13900" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="1107" name="OperationHeist" fullname="OperationHeist" runstate="Runnable" testcasecount="84" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:43:07Z" duration="47.836300" total="84" passed="78" failed="0" inconclusive="0" skipped="6" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="1108" name="Tests" fullname="OperationHeist.Tests" runstate="Runnable" testcasecount="84" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:43:07Z" duration="47.833966" total="84" passed="78" failed="0" inconclusive="0" skipped="6" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="1001" name="CampaignChapterTests" fullname="OperationHeist.Tests.CampaignChapterTests" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" testcasecount="5" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:42:31Z" duration="11.761781" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1003" name="BankCamerasRestartWhileAccessRemainsOpen" fullname="OperationHeist.Tests.CampaignChapterTests.BankCamerasRestartWhileAccessRemainsOpen" methodname="BankCamerasRestartWhileAccessRemainsOpen" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="801282610" result="Passed" start-time="2026-12-03 12:42:19Z" end-time="2026-12-03 12:42:20Z" duration="1.020820" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="BlackoutReplicatesPanelsLightingAndTeamExtraction" fullname="OperationHeist.Tests.CampaignChapterTests.BlackoutReplicatesPanelsLightingAndTeamExtraction" methodname="BlackoutReplicatesPanelsLightingAndTeamExtraction" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="392490662" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:20Z" end-time="2026-12-03 12:42:20Z" duration="0.008406" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Requires two processes and a fresh shared folder.]]></message>
+              </reason>
+            </test-case>
+            <test-case id="1005" name="HostCanCompleteTheNewChaptersAndRejectInvalidPanelRequests" fullname="OperationHeist.Tests.CampaignChapterTests.HostCanCompleteTheNewChaptersAndRejectInvalidPanelRequests" methodname="HostCanCompleteTheNewChaptersAndRejectInvalidPanelRequests" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="918154119" result="Passed" start-time="2026-12-03 12:42:20Z" end-time="2026-12-03 12:42:22Z" duration="2.144812" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1004" name="NewChaptersRequireTheirSequenceAndDeliverAllLoot" fullname="OperationHeist.Tests.CampaignChapterTests.NewChaptersRequireTheirSequenceAndDeliverAllLoot" methodname="NewChaptersRequireTheirSequenceAndDeliverAllLoot" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="1744636567" result="Passed" start-time="2026-12-03 12:42:22Z" end-time="2026-12-03 12:42:24Z" duration="1.956735" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1002" name="ServiceRoutesAreWalkableInEveryContractAndRespectTheFirstControl" fullname="OperationHeist.Tests.CampaignChapterTests.ServiceRoutesAreWalkableInEveryContractAndRespectTheFirstControl" methodname="ServiceRoutesAreWalkableInEveryContractAndRespectTheFirstControl" classname="OperationHeist.Tests.CampaignChapterTests" runstate="Runnable" seed="491363748" result="Passed" start-time="2026-12-03 12:42:24Z" end-time="2026-12-03 12:42:31Z" duration="6.600888" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="CampaignProgressTests" fullname="OperationHeist.Tests.CampaignProgressTests" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 12:42:31Z" end-time="2026-12-03 12:42:32Z" duration="1.341147" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            <test-case id="1009" name="CooperativePayoutKeepsItsAttemptAndCreditsTheIntelOnce" fullname="OperationHeist.Tests.CampaignProgressTests.CooperativePayoutKeepsItsAttemptAndCreditsTheIntelOnce" methodname="CooperativePayoutKeepsItsAttemptAndCreditsTheIntelOnce" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="929668146" result="Passed" start-time="2026-12-03 12:42:31Z" end-time="2026-12-03 12:42:31Z" duration="0.031235" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="CorruptPrimaryRecoversBackupAndFutureSchemaIsPreserved" fullname="OperationHeist.Tests.CampaignProgressTests.CorruptPrimaryRecoversBackupAndFutureSchemaIsPreserved" methodname="CorruptPrimaryRecoversBackupAndFutureSchemaIsPreserved" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="1810652078" result="Passed" start-time="2026-12-03 12:42:31Z" end-time="2026-12-03 12:42:31Z" duration="0.073694" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="DepotWinPaysOnceAndOpensTheBank" fullname="OperationHeist.Tests.CampaignProgressTests.DepotWinPaysOnceAndOpensTheBank" methodname="DepotWinPaysOnceAndOpensTheBank" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="1966348167" result="Passed" start-time="2026-12-03 12:42:31Z" end-time="2026-12-03 12:42:32Z" duration="1.164210" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1010" name="EquipmentPurchaseValidatesExperienceAndChargesOnlyOnceAcrossInstances" fullname="OperationHeist.Tests.CampaignProgressTests.EquipmentPurchaseValidatesExperienceAndChargesOnlyOnceAcrossInstances" methodname="EquipmentPurchaseValidatesExperienceAndChargesOnlyOnceAcrossInstances" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="1082030953" result="Passed" start-time="2026-12-03 12:42:32Z" end-time="2026-12-03 12:42:32Z" duration="0.021450" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="ReopeningAndRetryingAnAttemptKeepsTheSameBalance" fullname="OperationHeist.Tests.CampaignProgressTests.ReopeningAndRetryingAnAttemptKeepsTheSameBalance" methodname="ReopeningAndRetryingAnAttemptKeepsTheSameBalance" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="1682514060" result="Passed" start-time="2026-12-03 12:42:32Z" end-time="2026-12-03 12:42:32Z" duration="0.011323" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="VersionOneSaveRetainsBankAndUnlocksTheRestInOrder" fullname="OperationHeist.Tests.CampaignProgressTests.VersionOneSaveRetainsBankAndUnlocksTheRestInOrder" methodname="VersionOneSaveRetainsBankAndUnlocksTheRestInOrder" classname="OperationHeist.Tests.CampaignProgressTests" runstate="Runnable" seed="241996546" result="Passed" start-time="2026-12-03 12:42:32Z" end-time="2026-12-03 12:42:32Z" duration="0.035335" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1014" name="CoopDepotLanTests" fullname="OperationHeist.Tests.CoopDepotLanTests" classname="OperationHeist.Tests.CoopDepotLanTests" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:32Z" end-time="2026-12-03 12:42:34Z" duration="2.312480" total="4" passed="2" failed="0" inconclusive="0" skipped="2" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1015" name="CoopMenuRejectsMalformedRoomCode" fullname="OperationHeist.Tests.CoopDepotLanTests.CoopMenuRejectsMalformedRoomCode" methodname="CoopMenuRejectsMalformedRoomCode" classname="OperationHeist.Tests.CoopDepotLanTests" runstate="Runnable" seed="2087764821" result="Passed" start-time="2026-12-03 12:42:32Z" end-time="2026-12-03 12:42:34Z" duration="1.674368" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1018" name="LabStartsWithRepairedComponents" fullname="OperationHeist.Tests.CoopDepotLanTests.LabStartsWithRepairedComponents" methodname="LabStartsWithRepairedComponents" classname="OperationHeist.Tests.CoopDepotLanTests" runstate="Runnable" seed="284781861" result="Passed" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:34Z" duration="0.618944" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1017" name="TwoInstancesCompleteBank" fullname="OperationHeist.Tests.CoopDepotLanTests.TwoInstancesCompleteBank" methodname="TwoInstancesCompleteBank" classname="OperationHeist.Tests.CoopDepotLanTests" runstate="Runnable" seed="1099229502" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:34Z" duration="0.007055" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Requiere dos procesos y una carpeta de coordinación compartida.]]></message>
+              </reason>
+            </test-case>
+            <test-case id="1016" name="TwoInstancesCompleteDepot" fullname="OperationHeist.Tests.CoopDepotLanTests.TwoInstancesCompleteDepot" methodname="TwoInstancesCompleteDepot" classname="OperationHeist.Tests.CoopDepotLanTests" runstate="Runnable" seed="1672716145" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:34Z" duration="0.008523" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Requiere dos procesos Unity y una carpeta de coordinación compartida.]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1019" name="FpsControllerTests" fullname="OperationHeist.Tests.FpsControllerTests" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:35Z" duration="0.328762" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="CrouchLowersViewAndCannotStandThroughCeiling" fullname="OperationHeist.Tests.FpsControllerTests.CrouchLowersViewAndCannotStandThroughCeiling" methodname="CrouchLowersViewAndCannotStandThroughCeiling" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" seed="572275807" result="Passed" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:34Z" duration="0.132456" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="InputNormalizesDiagonalAndSprintIsFaster" fullname="OperationHeist.Tests.FpsControllerTests.InputNormalizesDiagonalAndSprintIsFaster" methodname="InputNormalizesDiagonalAndSprintIsFaster" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" seed="1880293814" result="Passed" start-time="2026-12-03 12:42:34Z" end-time="2026-12-03 12:42:35Z" duration="0.139589" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="PrefabKeepsControllerReference" fullname="OperationHeist.Tests.FpsControllerTests.PrefabKeepsControllerReference" methodname="PrefabKeepsControllerReference" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" seed="724989692" result="Passed" start-time="2026-12-03 12:42:35Z" end-time="2026-12-03 12:42:35Z" duration="0.007455" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="RemoteControlDisablesLocalPresentationAndMotion" fullname="OperationHeist.Tests.FpsControllerTests.RemoteControlDisablesLocalPresentationAndMotion" methodname="RemoteControlDisablesLocalPresentationAndMotion" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" seed="742661457" result="Passed" start-time="2026-12-03 12:42:35Z" end-time="2026-12-03 12:42:35Z" duration="0.036476" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ViewSettingsApplyAndClamp" fullname="OperationHeist.Tests.FpsControllerTests.ViewSettingsApplyAndClamp" methodname="ViewSettingsApplyAndClamp" classname="OperationHeist.Tests.FpsControllerTests" runstate="Runnable" seed="324219088" result="Passed" start-time="2026-12-03 12:42:35Z" end-time="2026-12-03 12:42:35Z" duration="0.004256" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1025" name="InteractionPresentationTests" fullname="OperationHeist.Tests.InteractionPresentationTests" classname="OperationHeist.Tests.InteractionPresentationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 12:42:35Z" end-time="2026-12-03 12:42:40Z" duration="5.891363" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1026" name="ModelInspectionUpdatesPromptAndFeedback" fullname="OperationHeist.Tests.InteractionPresentationTests.ModelInspectionUpdatesPromptAndFeedback" methodname="ModelInspectionUpdatesPromptAndFeedback" classname="OperationHeist.Tests.InteractionPresentationTests" runstate="Runnable" seed="2074020022" result="Passed" start-time="2026-12-03 12:42:35Z" end-time="2026-12-03 12:42:40Z" duration="5.889804" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1027" name="LocalMissionTests" fullname="OperationHeist.Tests.LocalMissionTests" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-03 12:42:40Z" end-time="2026-12-03 12:42:41Z" duration="0.104767" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1028" name="BriefingBlocksPickupUntilMissionStarts" fullname="OperationHeist.Tests.LocalMissionTests.BriefingBlocksPickupUntilMissionStarts" methodname="BriefingBlocksPickupUntilMissionStarts" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="510163978" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.007722" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="ClosingPauseDoesNotGiveRemoteProxyLocalControl" fullname="OperationHeist.Tests.LocalMissionTests.ClosingPauseDoesNotGiveRemoteProxyLocalControl" methodname="ClosingPauseDoesNotGiveRemoteProxyLocalControl" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1405776972" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="DepositRequiresVisibleExtractionAndCountsEachItemOnce" fullname="OperationHeist.Tests.LocalMissionTests.DepositRequiresVisibleExtractionAndCountsEachItemOnce" methodname="DepositRequiresVisibleExtractionAndCountsEachItemOnce" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1334043724" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004847" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="DisablingCarrierRecoversWorldLoot" fullname="OperationHeist.Tests.LocalMissionTests.DisablingCarrierRecoversWorldLoot" methodname="DisablingCarrierRecoversWorldLoot" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1036178398" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004544" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="DropNeverTeleportsThroughBlockingWall" fullname="OperationHeist.Tests.LocalMissionTests.DropNeverTeleportsThroughBlockingWall" methodname="DropNeverTeleportsThroughBlockingWall" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1998656743" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.007108" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="DroppedLootCanBePickedUpAgain" fullname="OperationHeist.Tests.LocalMissionTests.DroppedLootCanBePickedUpAgain" methodname="DroppedLootCanBePickedUpAgain" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1260082659" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.007514" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="IncapacitationRecoversCarriedLootAndBlocksFurtherPickup" fullname="OperationHeist.Tests.LocalMissionTests.IncapacitationRecoversCarriedLootAndBlocksFurtherPickup" methodname="IncapacitationRecoversCarriedLootAndBlocksFurtherPickup" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1707990121" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004759" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="MaximumAlarmStartsEmergencyBeforeMissionFails" fullname="OperationHeist.Tests.LocalMissionTests.MaximumAlarmStartsEmergencyBeforeMissionFails" methodname="MaximumAlarmStartsEmergencyBeforeMissionFails" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="262966998" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.006012" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="PatrolGuardSkipsWaypointWhenBlockedLongEnough" fullname="OperationHeist.Tests.LocalMissionTests.PatrolGuardSkipsWaypointWhenBlockedLongEnough" methodname="PatrolGuardSkipsWaypointWhenBlockedLongEnough" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1005714013" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.009084" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="PauseFreezesTimeAndAlarmAndPreservesCamera" fullname="OperationHeist.Tests.LocalMissionTests.PauseFreezesTimeAndAlarmAndPreservesCamera" methodname="PauseFreezesTimeAndAlarmAndPreservesCamera" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="56185310" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004431" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="PickupHasOneOwnerAndDisablesSprintUntilDrop" fullname="OperationHeist.Tests.LocalMissionTests.PickupHasOneOwnerAndDisablesSprintUntilDrop" methodname="PickupHasOneOwnerAndDisablesSprintUntilDrop" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="1244065151" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.005069" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="PickupRejectsOutOfRangeAndSolidWall" fullname="OperationHeist.Tests.LocalMissionTests.PickupRejectsOutOfRangeAndSolidWall" methodname="PickupRejectsOutOfRangeAndSolidWall" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="962979263" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.005973" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="TimeoutEndsMissionAndCannotBecomeVictory" fullname="OperationHeist.Tests.LocalMissionTests.TimeoutEndsMissionAndCannotBecomeVictory" methodname="TimeoutEndsMissionAndCannotBecomeVictory" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="151493914" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004407" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="VictoryRequiresAllLootAndSeparateExtraction" fullname="OperationHeist.Tests.LocalMissionTests.VictoryRequiresAllLootAndSeparateExtraction" methodname="VictoryRequiresAllLootAndSeparateExtraction" classname="OperationHeist.Tests.LocalMissionTests" runstate="Runnable" seed="350244823" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:41Z" duration="0.004823" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1042" name="LocalMvpSceneTests" fullname="OperationHeist.Tests.LocalMvpSceneTests" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:43Z" duration="2.266006" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1045" name="DepotBootsPausesFailsAndRestartsWithRealUi" fullname="OperationHeist.Tests.LocalMvpSceneTests.DepotBootsPausesFailsAndRestartsWithRealUi" methodname="DepotBootsPausesFailsAndRestartsWithRealUi" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" seed="1390631715" result="Passed" start-time="2026-12-03 12:42:41Z" end-time="2026-12-03 12:42:42Z" duration="1.183817" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="DepotRealLootCanAllBeDeliveredAndExtracted" fullname="OperationHeist.Tests.LocalMvpSceneTests.DepotRealLootCanAllBeDeliveredAndExtracted" methodname="DepotRealLootCanAllBeDeliveredAndExtracted" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" seed="660929894" result="Passed" start-time="2026-12-03 12:42:42Z" end-time="2026-12-03 12:42:42Z" duration="0.499835" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="GuardRaisesAlarmOnlyWithClearLineOfSight" fullname="OperationHeist.Tests.LocalMvpSceneTests.GuardRaisesAlarmOnlyWithClearLineOfSight" methodname="GuardRaisesAlarmOnlyWithClearLineOfSight" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" seed="1088403044" result="Passed" start-time="2026-12-03 12:42:42Z" end-time="2026-12-03 12:42:43Z" duration="0.576776" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1094" name="MissionAudioCueTests" fullname="OperationHeist.Tests.MissionAudioCueTests" classname="OperationHeist.Tests.MissionAudioCueTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 12:42:43Z" end-time="2026-12-03 12:42:43Z" duration="0.027955" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1096" name="ClockCuesOnceAtOneMinuteAndOnceAtTenSeconds" fullname="OperationHeist.Tests.MissionAudioCueTests.ClockCuesOnceAtOneMinuteAndOnceAtTenSeconds" methodname="ClockCuesOnceAtOneMinuteAndOnceAtTenSeconds" classname="OperationHeist.Tests.MissionAudioCueTests" runstate="Runnable" seed="1073985523" result="Passed" start-time="2026-12-03 12:42:43Z" end-time="2026-12-03 12:42:43Z" duration="0.017986" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="SynthesisStartsSilentAndStaysBounded" fullname="OperationHeist.Tests.MissionAudioCueTests.SynthesisStartsSilentAndStaysBounded" methodname="SynthesisStartsSilentAndStaysBounded" classname="OperationHeist.Tests.MissionAudioCueTests" runstate="Runnable" seed="163009131" result="Passed" start-time="2026-12-03 12:42:43Z" end-time="2026-12-03 12:42:43Z" duration="0.004003" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1046" name="MissionSetTests" fullname="OperationHeist.Tests.MissionSetTests" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 12:42:43Z" end-time="2026-12-03 12:42:47Z" duration="3.900058" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1050" name="BankContractOpensVaultAndExtractsThroughRealScene" fullname="OperationHeist.Tests.MissionSetTests.BankContractOpensVaultAndExtractsThroughRealScene" methodname="BankContractOpensVaultAndExtractsThroughRealScene" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="920601634" result="Passed" start-time="2026-12-03 12:42:43Z" end-time="2026-12-03 12:42:44Z" duration="1.320884" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="BankSetContainsTellerClerkAndWalkableFloor" fullname="OperationHeist.Tests.MissionSetTests.BankSetContainsTellerClerkAndWalkableFloor" methodname="BankSetContainsTellerClerkAndWalkableFloor" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="168911189" result="Passed" start-time="2026-12-03 12:42:44Z" end-time="2026-12-03 12:42:45Z" duration="0.630012" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+            <test-case id="1051" name="BankTimeoutAndReturnToDepot" fullname="OperationHeist.Tests.MissionSetTests.BankTimeoutAndReturnToDepot" methodname="BankTimeoutAndReturnToDepot" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="1781883550" result="Passed" start-time="2026-12-03 12:42:45Z" end-time="2026-12-03 12:42:46Z" duration="1.289777" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="DepotUsesProductionGuardAndDossiers" fullname="OperationHeist.Tests.MissionSetTests.DepotUsesProductionGuardAndDossiers" methodname="DepotUsesProductionGuardAndDossiers" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="679019917" result="Passed" start-time="2026-12-03 12:42:46Z" end-time="2026-12-03 12:42:47Z" duration="0.639685" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="WalkCycleSwingsHipsInOppositeDirections" fullname="OperationHeist.Tests.MissionSetTests.WalkCycleSwingsHipsInOppositeDirections" methodname="WalkCycleSwingsHipsInOppositeDirections" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="1857865442" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.001094" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1052" name="NetworkHealthRulesTests" fullname="OperationHeist.Tests.NetworkHealthRulesTests" classname="OperationHeist.Tests.NetworkHealthRulesTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.007702" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="ReviveRequiresDownedTargetHealthyMedicAndRange" fullname="OperationHeist.Tests.NetworkHealthRulesTests.ReviveRequiresDownedTargetHealthyMedicAndRange" methodname="ReviveRequiresDownedTargetHealthyMedicAndRange" classname="OperationHeist.Tests.NetworkHealthRulesTests" runstate="Runnable" seed="1159743344" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.000512" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1057" name="NetworkLootAuthorityTests" fullname="OperationHeist.Tests.NetworkLootAuthorityTests" classname="OperationHeist.Tests.NetworkLootAuthorityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.009073" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1058" name="AvailableLootCanBeAssignedToFreeCarrier" fullname="OperationHeist.Tests.NetworkLootAuthorityTests.AvailableLootCanBeAssignedToFreeCarrier" methodname="AvailableLootCanBeAssignedToFreeCarrier" classname="OperationHeist.Tests.NetworkLootAuthorityTests" runstate="Runnable" seed="1055565858" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.001342" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="BusyCarrierCannotTakeAnotherAvailableLoot" fullname="OperationHeist.Tests.NetworkLootAuthorityTests.BusyCarrierCannotTakeAnotherAvailableLoot" methodname="BusyCarrierCannotTakeAnotherAvailableLoot" classname="OperationHeist.Tests.NetworkLootAuthorityTests" runstate="Runnable" seed="242095851" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.000361" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="CarriedLootRejectsSecondAssignment" fullname="OperationHeist.Tests.NetworkLootAuthorityTests.CarriedLootRejectsSecondAssignment" methodname="CarriedLootRejectsSecondAssignment" classname="OperationHeist.Tests.NetworkLootAuthorityTests" runstate="Runnable" seed="1942459623" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.000331" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1061" name="OnlineRoomSmokeTests" fullname="OperationHeist.Tests.OnlineRoomSmokeTests" classname="OperationHeist.Tests.OnlineRoomSmokeTests" runstate="Runnable" testcasecount="1" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.005707" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1062" name="RoomUiAndRelay" fullname="OperationHeist.Tests.OnlineRoomSmokeTests.RoomUiAndRelay" methodname="RoomUiAndRelay" classname="OperationHeist.Tests.OnlineRoomSmokeTests" runstate="Runnable" seed="289970001" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:47Z" duration="0.004175" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Relay smoke test requires a role and sync directory.]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1063" name="OriginalModelsTests" fullname="OperationHeist.Tests.OriginalModelsTests" classname="OperationHeist.Tests.OriginalModelsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:48Z" duration="0.737128" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1064" name="SceneLoadsFourOriginalPropsAndRenders" fullname="OperationHeist.Tests.OriginalModelsTests.SceneLoadsFourOriginalPropsAndRenders" methodname="SceneLoadsFourOriginalPropsAndRenders" classname="OperationHeist.Tests.OriginalModelsTests" runstate="Runnable" seed="1360470372" result="Passed" start-time="2026-12-03 12:42:47Z" end-time="2026-12-03 12:42:48Z" duration="0.735716" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Preview pipeline: UnityEngine.Rendering.Universal.UniversalRenderPipeline
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1065" name="PlayerInteractorTests" fullname="OperationHeist.Tests.PlayerInteractorTests" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.241641" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1066" name="DefaultMaxDistanceIsTwoPointFive" fullname="OperationHeist.Tests.PlayerInteractorTests.DefaultMaxDistanceIsTwoPointFive" methodname="DefaultMaxDistanceIsTwoPointFive" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="353999204" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.017186" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="DirectPropTryInteract_CannotBypassRangeOrOwnership" fullname="OperationHeist.Tests.PlayerInteractorTests.DirectPropTryInteract_CannotBypassRangeOrOwnership" methodname="DirectPropTryInteract_CannotBypassRangeOrOwnership" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1496945982" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.032937" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1078" name="DisabledInteractor_DoesNotInteract" fullname="OperationHeist.Tests.PlayerInteractorTests.DisabledInteractor_DoesNotInteract" methodname="DisabledInteractor_DoesNotInteract" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1493261805" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.021986" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1075" name="DisabledOrDestroyedProp_ClearsTargetAndRejectsInteract" fullname="OperationHeist.Tests.PlayerInteractorTests.DisabledOrDestroyedProp_ClearsTargetAndRejectsInteract" methodname="DisabledOrDestroyedProp_ClearsTargetAndRejectsInteract" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="98823461" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.014332" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1081" name="ExistingPropPrefabs_SupportPrototypeInteractionWithoutRegeneratingAssets" fullname="OperationHeist.Tests.PlayerInteractorTests.ExistingPropPrefabs_SupportPrototypeInteractionWithoutRegeneratingAssets" methodname="ExistingPropPrefabs_SupportPrototypeInteractionWithoutRegeneratingAssets" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1255226136" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.016749" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1073" name="FreeCursor_BlocksTryInteract_ButRefreshTargetStillQueries" fullname="OperationHeist.Tests.PlayerInteractorTests.FreeCursor_BlocksTryInteract_ButRefreshTargetStillQueries" methodname="FreeCursor_BlocksTryInteract_ButRefreshTargetStillQueries" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="320953874" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.012436" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1080" name="InteractKey_PerformsSingleActionPerPress" fullname="OperationHeist.Tests.PlayerInteractorTests.InteractKey_PerformsSingleActionPerPress" methodname="InteractKey_PerformsSingleActionPerPress" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="2067651831" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.012789" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1074" name="MissingApplicationFocus_BlocksTryInteract_ButRefreshTargetStillQueries" fullname="OperationHeist.Tests.PlayerInteractorTests.MissingApplicationFocus_BlocksTryInteract_ButRefreshTargetStillQueries" methodname="MissingApplicationFocus_BlocksTryInteract_ButRefreshTargetStillQueries" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1983612046" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.012586" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1071" name="OwnColliderIgnored_AndChildColliderResolvesParentProp" fullname="OperationHeist.Tests.PlayerInteractorTests.OwnColliderIgnored_AndChildColliderResolvesParentProp" methodname="OwnColliderIgnored_AndChildColliderResolvesParentProp" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1953673832" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.012928" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1068" name="RefreshTarget_OutsideMaxDistance_ClearsTarget" fullname="OperationHeist.Tests.PlayerInteractorTests.RefreshTarget_OutsideMaxDistance_ClearsTarget" methodname="RefreshTarget_OutsideMaxDistance_ClearsTarget" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1061067043" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.010419" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1067" name="RefreshTarget_WithinRange_SetsCurrentTarget" fullname="OperationHeist.Tests.PlayerInteractorTests.RefreshTarget_WithinRange_SetsCurrentTarget" methodname="RefreshTarget_WithinRange_SetsCurrentTarget" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="737683628" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.011622" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1077" name="RepeatedInteract_DoesNotDuplicateInspection" fullname="OperationHeist.Tests.PlayerInteractorTests.RepeatedInteract_DoesNotDuplicateInspection" methodname="RepeatedInteract_DoesNotDuplicateInspection" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1599027406" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.011314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1069" name="SolidWallWithoutInteractable_BlocksPropBehind" fullname="OperationHeist.Tests.PlayerInteractorTests.SolidWallWithoutInteractable_BlocksPropBehind" methodname="SolidWallWithoutInteractable_BlocksPropBehind" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="1760502231" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.010568" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1076" name="TargetChangedBeforeInteract_UsesFreshRaycast" fullname="OperationHeist.Tests.PlayerInteractorTests.TargetChangedBeforeInteract_UsesFreshRaycast" methodname="TargetChangedBeforeInteract_UsesFreshRaycast" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="150250012" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.011765" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1070" name="TriggerColliderInFront_IsIgnored_PropRemainsReachable" fullname="OperationHeist.Tests.PlayerInteractorTests.TriggerColliderInFront_IsIgnored_PropRemainsReachable" methodname="TriggerColliderInFront_IsIgnored_PropRemainsReachable" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="834080932" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.013934" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1072" name="WithoutLocalOwnership_RefreshClearsAndInteractFails" fullname="OperationHeist.Tests.PlayerInteractorTests.WithoutLocalOwnership_RefreshClearsAndInteractFails" methodname="WithoutLocalOwnership_RefreshClearsAndInteractFails" classname="OperationHeist.Tests.PlayerInteractorTests" runstate="Runnable" seed="983280935" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.011704" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1082" name="SecurityCoopTests" fullname="OperationHeist.Tests.SecurityCoopTests" classname="OperationHeist.Tests.SecurityCoopTests" runstate="Runnable" testcasecount="1" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.010204" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1083" name="BothContractsReplicateGuardDamageReviveAndTeamDefeat" fullname="OperationHeist.Tests.SecurityCoopTests.BothContractsReplicateGuardDamageReviveAndTeamDefeat" methodname="BothContractsReplicateGuardDamageReviveAndTeamDefeat" classname="OperationHeist.Tests.SecurityCoopTests" runstate="Runnable" seed="1898696232" result="Skipped" label="Ignored" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.008393" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Requires two Unity processes and a fresh coordination folder.]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1084" name="SecuritySystemsTests" fullname="OperationHeist.Tests.SecuritySystemsTests" classname="OperationHeist.Tests.SecuritySystemsTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:43:06Z" duration="17.713014" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="AlarmEscalatesDecaysAndLocksDownWithoutImmediateFailure" fullname="OperationHeist.Tests.SecuritySystemsTests.AlarmEscalatesDecaysAndLocksDownWithoutImmediateFailure" methodname="AlarmEscalatesDecaysAndLocksDownWithoutImmediateFailure" classname="OperationHeist.Tests.SecuritySystemsTests" runstate="Runnable" seed="1612265170" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:48Z" duration="0.002563" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="BothLocalContractsApplyGuardDamageRecoveryAndBleedout" fullname="OperationHeist.Tests.SecuritySystemsTests.BothLocalContractsApplyGuardDamageRecoveryAndBleedout" methodname="BothLocalContractsApplyGuardDamageRecoveryAndBleedout" classname="OperationHeist.Tests.SecuritySystemsTests" runstate="Runnable" seed="28681740" result="Passed" start-time="2026-12-03 12:42:48Z" end-time="2026-12-03 12:42:49Z" duration="1.533037" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="GuardInvestigatesNoiseSearchesAndReturnsWithoutSeeingThroughWalls" fullname="OperationHeist.Tests.SecuritySystemsTests.GuardInvestigatesNoiseSearchesAndReturnsWithoutSeeingThroughWalls" methodname="GuardInvestigatesNoiseSearchesAndReturnsWithoutSeeingThroughWalls" classname="OperationHeist.Tests.SecuritySystemsTests" runstate="Runnable" seed="131683731" result="Passed" start-time="2026-12-03 12:42:49Z" end-time="2026-12-03 12:42:49Z" duration="0.007300" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="OneAgentLanCanUseOnlyOneRecovery" fullname="OperationHeist.Tests.SecuritySystemsTests.OneAgentLanCanUseOnlyOneRecovery" methodname="OneAgentLanCanUseOnlyOneRecovery" classname="OperationHeist.Tests.SecuritySystemsTests" runstate="Runnable" seed="2082883803" result="Passed" start-time="2026-12-03 12:42:49Z" end-time="2026-12-03 12:43:06Z" duration="16.167423" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1089" name="SystemsCommonTests" fullname="OperationHeist.Tests.SystemsCommonTests" classname="OperationHeist.Tests.SystemsCommonTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.006682" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1090" name="DamageIncapacitatesAndBleedoutFailsMission" fullname="OperationHeist.Tests.SystemsCommonTests.DamageIncapacitatesAndBleedoutFailsMission" methodname="DamageIncapacitatesAndBleedoutFailsMission" classname="OperationHeist.Tests.SystemsCommonTests" runstate="Runnable" seed="1919804133" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.002123" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="ObjectiveBoardCompletesIdempotently" fullname="OperationHeist.Tests.SystemsCommonTests.ObjectiveBoardCompletesIdempotently" methodname="ObjectiveBoardCompletesIdempotently" classname="OperationHeist.Tests.SystemsCommonTests" runstate="Runnable" seed="2067434575" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.000881" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="PauseDoesNotAdvanceBleedout" fullname="OperationHeist.Tests.SystemsCommonTests.PauseDoesNotAdvanceBleedout" methodname="PauseDoesNotAdvanceBleedout" classname="OperationHeist.Tests.SystemsCommonTests" runstate="Runnable" seed="2066358881" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.000956" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="ReviveDuringBleedoutRestoresControlWhilePlaying" fullname="OperationHeist.Tests.SystemsCommonTests.ReviveDuringBleedoutRestoresControlWhilePlaying" methodname="ReviveDuringBleedoutRestoresControlWhilePlaying" classname="OperationHeist.Tests.SystemsCommonTests" runstate="Runnable" seed="1061416207" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.001096" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1097" name="TacticalCoopTests" fullname="OperationHeist.Tests.TacticalCoopTests" classname="OperationHeist.Tests.TacticalCoopTests" runstate="Runnable" testcasecount="1" result="Skipped" label="Ignored" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.009988" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1098" name="BothContractsRouteDefendDeployAndResetAcrossTwoProcesses" fullname="OperationHeist.Tests.TacticalCoopTests.BothContractsRouteDefendDeployAndResetAcrossTwoProcesses" methodname="BothContractsRouteDefendDeployAndResetAcrossTwoProcesses" classname="OperationHeist.Tests.TacticalCoopTests" runstate="Runnable" seed="1408663443" result="Skipped" label="Ignored" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:06Z" duration="0.008660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Requires two processes and a fresh shared folder.]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1099" name="TacticalSystemsTests" fullname="OperationHeist.Tests.TacticalSystemsTests" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:07Z" duration="1.147619" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1105" name="BothLocalContractsDefendDeployPauseAndCapReinforcements" fullname="OperationHeist.Tests.TacticalSystemsTests.BothLocalContractsDefendDeployPauseAndCapReinforcements" methodname="BothLocalContractsDefendDeployPauseAndCapReinforcements" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" seed="252169044" result="Passed" start-time="2026-12-03 12:43:06Z" end-time="2026-12-03 12:43:07Z" duration="1.034978" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="DefenseRejectsWallsAndRangeThenHonorsCooldownAndThreeUses" fullname="OperationHeist.Tests.TacticalSystemsTests.DefenseRejectsWallsAndRangeThenHonorsCooldownAndThreeUses" methodname="DefenseRejectsWallsAndRangeThenHonorsCooldownAndThreeUses" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" seed="827760483" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.002829" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1103" name="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor" fullname="OperationHeist.Tests.TacticalSystemsTests.NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.108078" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1100" name="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(0.0f,20.0f,0.1f)" fullname="OperationHeist.Tests.TacticalSystemsTests.NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(0.0f,20.0f,0.1f)" methodname="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" seed="542047809" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.028271" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(8.0f,24.0f,0.1f)" fullname="OperationHeist.Tests.TacticalSystemsTests.NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(8.0f,24.0f,0.1f)" methodname="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" seed="664814975" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.026596" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(8.0f,24.0f,0.005f)" fullname="OperationHeist.Tests.TacticalSystemsTests.NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor(8.0f,24.0f,0.005f)" methodname="NavMeshRoutesAroundSolidWallAndRefreshesBlockedDoor" classname="OperationHeist.Tests.TacticalSystemsTests" runstate="Runnable" seed="657263717" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.051547" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1054" name="WirePatchMinigameTests" fullname="OperationHeist.Tests.WirePatchMinigameTests" classname="OperationHeist.Tests.WirePatchMinigameTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.003058" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1055" name="CorrectOrderSucceedsAndWrongExceedsMistakesFails" fullname="OperationHeist.Tests.WirePatchMinigameTests.CorrectOrderSucceedsAndWrongExceedsMistakesFails" methodname="CorrectOrderSucceedsAndWrongExceedsMistakesFails" classname="OperationHeist.Tests.WirePatchMinigameTests" runstate="Runnable" seed="167989494" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.001401" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="FullCorrectSequenceSucceeds" fullname="OperationHeist.Tests.WirePatchMinigameTests.FullCorrectSequenceSucceeds" methodname="FullCorrectSequenceSucceeds" classname="OperationHeist.Tests.WirePatchMinigameTests" runstate="Runnable" seed="1394182313" result="Passed" start-time="2026-12-03 12:43:07Z" end-time="2026-12-03 12:43:07Z" duration="0.000473" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Usuariocc/AppData/LocalLow/DefaultCompany/Operation Heist\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

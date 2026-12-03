@@ -14,6 +14,7 @@ namespace OperationHeist.Network
         [SerializeField] private Camera lobbyCamera;
         private HeistNetworkSession _session;
         private CampaignContract _contract;
+        private Scene _lobbyScene;
         private GameObject _eventSystem;
         private RectTransform _panel;
         private Button _host;
@@ -29,18 +30,38 @@ namespace OperationHeist.Network
         private Text _reticle;
         private Canvas _canvas;
         private Text _status;
-        private InputField _address;
+        private InputField _roomCode;
+        private Button _copyCode;
+        private Text _copyLabel;
+        private float _codeCopiedUntil;
         private Font _font;
-        private static readonly Color Amber = new(.94f, .73f, .35f);
+        private AudioSource _feedback;
+        private Text _team;
+        private NetworkLootItem _lastCarried;
+        private MissionPhase _lastPhase;
+        private int _lastDeposited;
+        private int _lastAlarm;
+        private bool _lastIntel;
+        private Button _mode;
+        private Text _modeLabel;
+        private bool _campaignRequested;
+        private bool _campaignEligible;
+        private System.Guid _savedAttempt;
+        private string _resultNotice;
+        private float _nextSave;
+        private static readonly Color Amber = new(.96f, .78f, .48f);
         private static readonly Color Paper = new(.90f, .94f, .93f);
         private static readonly Color Muted = new(.66f, .74f, .75f);
-        private static readonly Color Ink = new(.046f, .064f, .073f, .97f);
+        private static readonly Color Ink = new(.045f, .060f, .063f, .94f);
+        private static readonly Color Teal = new(.36f, .72f, .65f);
 
         private void Awake()
         {
             _session = GetComponent<HeistNetworkSession>();
-            _contract = CampaignContract.ForScene(gameObject.scene.name);
+            _lobbyScene = gameObject.scene;
+            _contract = CampaignContract.ForScene(_lobbyScene.name);
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _feedback = ContractSfx.CreateSource(gameObject, false);
             Build();
         }
 
@@ -49,11 +70,18 @@ namespace OperationHeist.Network
         private void Start()
         {
             if (EventSystem.current == null)
-                _eventSystem = new GameObject("LAN EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+                _eventSystem = new GameObject("Coop EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            AudioListener.volume = PlayerPrefs.GetFloat("OH.MasterVolume", 1f);
             Refresh();
         }
 
-        private void Update() => Refresh();
+        private void Update()
+        {
+            bool visible = SceneManager.GetActiveScene() == _lobbyScene;
+            if (_canvas.gameObject.activeSelf != visible)
+                _canvas.gameObject.SetActive(visible);
+            if (visible) Refresh();
+        }
 
         private void OnDestroy()
         {
@@ -72,17 +100,23 @@ namespace OperationHeist.Network
             scaler.referenceResolution = new Vector2(1920, 1080);
 
             _panel = Box(root.transform, "Panel", new Vector2(24, -24), new Vector2(560, 262), Ink);
-            Box(_panel, "SessionAccent", Vector2.zero, new Vector2(560, 4), Amber).GetComponent<Image>().raycastTarget = false;
-            string title = _contract == null ? "OPERATION HEIST  /  LAB LAN" : _contract.Title.ToUpperInvariant() + "  /  LAN";
+            Box(_panel, "SessionAccent", Vector2.zero, new Vector2(560, 4), Teal).GetComponent<Image>().raycastTarget = false;
+            string title = _contract == null ? "OPERATION HEIST  /  RED" : _contract.Title.ToUpperInvariant() + "  ·  ONLINE";
             Label(_panel, "Title", title, new Vector2(18, -16), new Vector2(520, 28), 22, Amber).fontStyle = FontStyle.Bold;
             _status = Label(_panel, "Status", "", new Vector2(18, -54), new Vector2(520, 48), 20, Paper);
             _hint = Label(_panel, "Hint", "", new Vector2(18, -108), new Vector2(520, 52), 19, Muted);
-            _address = Field(_panel, "Address", new Vector2(18, -165), new Vector2(520, 34), "127.0.0.1");
-            _host = Button(_panel, "Host", "ANFITRIÓN", new Vector2(18, -207), new Vector2(164, 40), () => _session.StartHost());
-            _client = Button(_panel, "Client", "CLIENTE", new Vector2(196, -207), new Vector2(164, 40), () => _session.StartClient(_address.text));
-            _solo = Button(_panel, "Solo", "MODO LOCAL", new Vector2(374, -207), new Vector2(164, 40),
+            _team = Label(_panel, "Team", "", new Vector2(18, -167), new Vector2(520, 27), 19, Teal);
+            _roomCode = Field(_panel, "RoomCode", new Vector2(18, -165), new Vector2(520, 34), "Código de sala");
+            _host = Button(_panel, "Host", "CREAR SALA", new Vector2(18, -207), new Vector2(164, 40),
+                () => _ = _session.CreateOnlineRoomAsync());
+            _client = Button(_panel, "Client", "UNIRSE", new Vector2(196, -207), new Vector2(164, 40),
+                () => _ = _session.JoinOnlineRoomAsync(_roomCode.text));
+            _copyCode = Button(_panel, "CopyRoomCode", "", new Vector2(18, -277), new Vector2(520, 40),
+                CopyRoomCode);
+            _copyLabel = _copyCode.GetComponentInChildren<Text>();
+            _solo = Button(_panel, "Solo", "VOLVER", new Vector2(374, -207), new Vector2(164, 40),
                 ReturnToSolo);
-            _start = Button(_panel, "StartMission", "INICIAR MISIÓN", new Vector2(18, -165), new Vector2(244, 40), () => _session.Depot.StartMission());
+            _start = Button(_panel, "StartMission", "INICIAR MISIÓN", new Vector2(18, -165), new Vector2(244, 40), () => _session.Depot.StartMission(_campaignRequested));
             _ready = Button(_panel, "Ready", "ESTOY LISTO", new Vector2(18, -165), new Vector2(244, 40),
                 () => _session.Depot.SetReadyServerRpc(!_session.Depot.IsReady(_session.Manager.LocalClientId)));
             _readyLabel = _ready.GetComponentInChildren<Text>();
@@ -90,6 +124,13 @@ namespace OperationHeist.Network
                 () => _localMotor?.Resume());
             _stop = Button(_panel, "Stop", "CERRAR SESIÓN", new Vector2(294, -165), new Vector2(244, 40), () => _session.ShutdownSession());
 
+            _mode = Button(_panel, "CampaignMode", "", new Vector2(18, -230), new Vector2(520, 39),
+                () =>
+                {
+                    _campaignRequested = !_campaignRequested;
+                    _campaignEligible = !_campaignRequested || CampaignProgress.OpenLocal().IsUnlocked(_contract);
+                });
+            _modeLabel = _mode.GetComponentInChildren<Text>();
             _reticle = Label(root.transform, "Reticle", "+", Vector2.zero, new Vector2(32, 32), 25, Color.white);
             var center = _reticle.rectTransform;
             center.anchorMin = center.anchorMax = center.pivot = Vector2.one * .5f;
@@ -97,9 +138,16 @@ namespace OperationHeist.Network
             _reticle.alignment = TextAnchor.MiddleCenter;
         }
 
+        private void CopyRoomCode()
+        {
+            if (string.IsNullOrEmpty(_session.RoomCode)) return;
+            GUIUtility.systemCopyBuffer = _session.RoomCode;
+            _codeCopiedUntil = Time.unscaledTime + 2f;
+        }
+
         private void ReturnToSolo()
         {
-            if (_session.IsListening || _session.Manager.ShutdownInProgress) return;
+            if (_session.IsConnecting || _session.IsListening || _session.Manager.ShutdownInProgress) return;
             Destroy(_session.gameObject);
             SceneManager.LoadScene((_contract ?? CampaignContract.Depot).Scene);
         }
@@ -118,8 +166,26 @@ namespace OperationHeist.Network
             bool aiming = playing && _localMotor.Controller.IsCursorCaptured;
             bool showActions = listening && (!playing || menuOpen);
             _reticle.enabled = aiming;
-            _panel.sizeDelta = new Vector2(560, !listening ? 262 : showActions ? 220 : 162);
-            _address.gameObject.SetActive(!listening);
+            bool chooseMode = inMission && _session.IsHost && depot.Phase == MissionPhase.Briefing && _contract != null;
+            _mode.gameObject.SetActive(chooseMode);
+            if (chooseMode)
+                _modeLabel.text = _campaignRequested ? "MODO   CAMPAÑA COOPERATIVA" : "MODO   PRÁCTICA ONLINE";
+            bool shareCode = showActions && !playing && _session.RoomCode != null &&
+                (depot == null || depot.Phase == MissionPhase.Briefing);
+            _copyCode.gameObject.SetActive(shareCode);
+            if (shareCode)
+            {
+                float copyY = chooseMode ? -277 : -215;
+                _copyCode.GetComponent<RectTransform>().anchoredPosition = new Vector2(18, copyY);
+                _copyLabel.text = _session.RoomCode + (Time.unscaledTime < _codeCopiedUntil ? "   ·   COPIADO" : "   ·   COPIAR CÓDIGO");
+            }
+            else _codeCopiedUntil = 0f;
+            _panel.sizeDelta = new Vector2(560, shareCode ? (chooseMode ? 333 : 272) :
+                chooseMode ? 285 : !listening ? 262 : showActions || playing ? 220 : 162);
+            _team.gameObject.SetActive(inMission && playing && !showActions);
+            _roomCode.gameObject.SetActive(!listening);
+            bool canConnect = !_session.IsConnecting && !manager.ShutdownInProgress;
+            _roomCode.interactable = _host.interactable = _client.interactable = _solo.interactable = canConnect;
             _host.gameObject.SetActive(!listening);
             _client.gameObject.SetActive(!listening);
             _stop.gameObject.SetActive(showActions);
@@ -136,7 +202,7 @@ namespace OperationHeist.Network
                 var selected = events.currentSelectedGameObject;
                 if (playing && !menuOpen && selected != null) events.SetSelectedGameObject(null);
                 else if ((!listening || showActions) && (selected == null || !selected.activeInHierarchy))
-                    events.SetSelectedGameObject(!listening ? _host.gameObject :
+                    events.SetSelectedGameObject(!listening ? (canConnect ? _host.gameObject : null) :
                         _start.gameObject.activeSelf ? _start.gameObject : _ready.gameObject.activeSelf ? _ready.gameObject :
                         menuOpen ? _resume.gameObject : _stop.gameObject);
             }
@@ -157,7 +223,26 @@ namespace OperationHeist.Network
                     _status.text += "\nQ DEFENSA " + defense.DefenseUses + "/3 · " + Mathf.CeilToInt(defense.DefenseCooldown) +
                         "s · REFUERZOS " + depot.ReinforcementCount;
                 }
+                if (depot.Phase == MissionPhase.Won)
+                {
+                    SaveCampaignReward(depot.Payout);
+                    if (!string.IsNullOrEmpty(_resultNotice)) _status.text += "\n" + _resultNotice;
+                }
                 var carried = player == null ? null : NetworkLootItem.FindCarried(manager, player.OwnerClientId);
+                UpdateFeedback(depot, carried);
+                if (playing && !showActions)
+                {
+                    int allies = 0;
+                    int down = 0;
+                    foreach (var teammate in manager.SpawnManager.PlayerObjects)
+                    {
+                        if (teammate == player) continue;
+                        allies++;
+                        if (teammate.TryGetComponent(out NetworkPlayerHealth allyHealth) && allyHealth.ReplicatedIncapacitated) down++;
+                    }
+                    _team.text = allies == 0 ? "Sin compañeros conectados" :
+                        $"Equipo · {allies - down}/{allies} compañeros en pie";
+                }
                 _hint.text = depot.Phase != MissionPhase.Playing ? "Cierra la sesión para volver al briefing." :
                     carried != null ? $"CARGA: {carried.DisplayName}\nE en terminal · G devuelve la carga" :
                     depot.Deposited == depot.Required ? (depot.IsBank ? "Entra en la zona del terminal y pulsa E para evacuar." :
@@ -166,6 +251,8 @@ namespace OperationHeist.Network
                     depot.CurrentInstruction ?? "Recoge el botín y llévalo al terminal.";
                 if (depot.Phase == MissionPhase.Playing)
                 {
+                    string intelPrompt = aiming ? _localMotor.GetComponent<NetworkLootInteractor>().IntelHint() : null;
+                    if (intelPrompt != null) _hint.text = intelPrompt;
                     var health = player == null ? null : player.GetComponent<NetworkPlayerHealth>();
                     if (health != null && health.ReplicatedIncapacitated)
                     {
@@ -182,13 +269,61 @@ namespace OperationHeist.Network
                 }
                 return;
             }
+            _lastPhase = MissionPhase.Briefing;
+            _resultNotice = null;
+            _nextSave = 0;
+            _lastCarried = null;
+            _lastAlarm = _lastDeposited = 0;
+            _lastIntel = false;
             _status.text = _session.StatusMessage;
             if (inMission && player != null)
                 _status.text += $"\n{depot.ReadyAgents}/{manager.SpawnManager.PlayerObjects.Count} agentes listos";
-            _hint.text = !listening ? "Introduce la IP local del anfitrión para unirte. Máx. 4." :
+            _hint.text = !listening ? "Pega el código del anfitrión o crea una sala de hasta 4 agentes." :
                 inMission ? (depot.CurrentInstruction ?? "Reúne al equipo y recuperen el botín antes de evacuar.") :
                 _session.Depot == null ? "E recoge y deposita · G devuelve la carga\nH prueba daño · F reanima · Esc abre el menú" :
                 "Esperando a que se sincronice la sesión.";
+            if (chooseMode && _campaignRequested && !_campaignEligible)
+            {
+                _start.interactable = false;
+                _hint.text = "Termina el capítulo anterior para jugar en campaña. La práctica sigue disponible.";
+            }
+        }
+
+        private void SaveCampaignReward(CampaignPayout payout)
+        {
+            if (!payout.Available || _contract == null || Time.unscaledTime < _nextSave) return;
+            var attempt = payout.Attempt;
+            if (_savedAttempt == attempt) return;
+            _nextSave = Time.unscaledTime + 2f;
+            var progress = CampaignProgress.OpenLocal();
+            if (progress.Available && !progress.IsUnlocked(_contract))
+            {
+                _savedAttempt = attempt;
+                _resultNotice = "Completa el capítulo anterior para acreditar este golpe.";
+                return;
+            }
+            if (progress.TryReward(_contract, attempt, payout.PeakAlarm, payout.Seconds, out var reward,
+                recoveredIntel: payout.RecoveredIntel))
+            {
+                _savedAttempt = attempt;
+                _resultNotice = reward.Credits > 0 ? $"+{reward.Credits} CR  /  +{reward.Experience} XP" : "Progreso acreditado.";
+            }
+            else _resultNotice = "Guardado pendiente. Reintentando…";
+        }
+
+        private void UpdateFeedback(NetworkDepotMission mission, NetworkLootItem held)
+        {
+            if (held != null && _lastCarried != held)
+                _feedback.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Bundle), .38f);
+            if (_lastDeposited < mission.Deposited || (!_lastIntel && mission.IntelRecovered) || (_lastPhase != mission.Phase && mission.Phase == MissionPhase.Won))
+                _feedback.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Chime), .45f);
+            if (_lastAlarm < 3 && mission.AlarmLevel == 3)
+                _feedback.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Alarm), .44f);
+            _lastCarried = held;
+            _lastIntel = mission.IntelRecovered;
+            _lastAlarm = mission.AlarmLevel;
+            _lastDeposited = mission.Deposited;
+            _lastPhase = mission.Phase;
         }
 
         private string GetBankHint(NetworkDepotMission mission, bool aiming)
@@ -229,20 +364,24 @@ namespace OperationHeist.Network
             return label;
         }
 
-        private InputField Field(Transform parent, string name, Vector2 pos, Vector2 size, string value)
+        private InputField Field(Transform parent, string name, Vector2 pos, Vector2 size, string placeholder)
         {
             var box = Box(parent, name, pos, size, new Color(.19f, .16f, .14f));
-            var text = Label(box, "Text", value, new Vector2(10, -6), size - new Vector2(20, 12), 20, Paper);
+            var textPosition = new Vector2(10, -6);
+            var textSize = size - new Vector2(20, 12);
+            var guide = Label(box, "Placeholder", placeholder, textPosition, textSize, 20, Muted);
+            var text = Label(box, "Text", "", textPosition, textSize, 20, Paper);
             text.raycastTarget = true;
             var field = box.gameObject.AddComponent<InputField>();
             field.textComponent = text;
-            field.text = value;
+            field.placeholder = guide;
+            field.characterLimit = 24;
             return field;
         }
 
         private Button Button(Transform parent, string name, string caption, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction action)
         {
-            var box = Box(parent, name, pos, size, new Color(.34f, .25f, .18f));
+            var box = Box(parent, name, pos, size, new Color(.27f, .38f, .37f));
             var button = box.gameObject.AddComponent<Button>();
             button.targetGraphic = box.GetComponent<Image>();
             var colors = button.colors;
@@ -250,7 +389,11 @@ namespace OperationHeist.Network
             colors.selectedColor = Amber;
             colors.pressedColor = Muted;
             button.colors = colors;
-            button.onClick.AddListener(action);
+            button.onClick.AddListener(() =>
+            {
+                _feedback.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Latch), .26f);
+                action();
+            });
             var label = Label(box, "Label", caption, Vector2.zero, size, 20, Paper);
             label.alignment = TextAnchor.MiddleCenter;
             return button;

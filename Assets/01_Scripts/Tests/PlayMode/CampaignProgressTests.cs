@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using OperationHeist.Player;
+using OperationHeist.Network;
 using OperationHeist.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -44,6 +45,23 @@ namespace OperationHeist.Tests
             Assert.That(reopened.Experience, Is.EqualTo(75));
             Assert.That(reopened.IsUnlocked(CampaignContract.Bank), Is.True);
             Assert.That(reopened.IsCleared(CampaignContract.Bank), Is.False);
+        }
+
+        [Test]
+        public void CooperativePayoutKeepsItsAttemptAndCreditsTheIntelOnce()
+        {
+            var attempt = Guid.NewGuid();
+            var payout = new CampaignPayout(attempt, 0, 120, true);
+            Assert.That(payout.Available, Is.True);
+            Assert.That(payout.Attempt, Is.EqualTo(attempt));
+            var first = new CampaignProgress(SavePath);
+            var duplicate = new CampaignProgress(SavePath);
+            Assert.That(first.TryReward(CampaignContract.Depot, payout.Attempt, payout.PeakAlarm,
+                payout.Seconds, out var reward, recoveredIntel: payout.RecoveredIntel), Is.True);
+            Assert.That(reward.Credits, Is.EqualTo(530));
+            Assert.That(duplicate.TryReward(CampaignContract.Depot, payout.Attempt, payout.PeakAlarm,
+                payout.Seconds, out _, recoveredIntel: payout.RecoveredIntel), Is.True);
+            Assert.That(duplicate.Credits, Is.EqualTo(530));
         }
 
         [Test]

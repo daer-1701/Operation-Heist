@@ -1,0 +1,25 @@
+{
+  "model": "DepotGuard",
+  "device": "CPU",
+  "dtype": "float32",
+  "steps": 4,
+  "resolution": 72,
+  "seed": 26112026,
+  "seconds": 502.7,
+  "vertices": 6371,
+  "triangles": 12742,
+  "components_before_cleanup": 1,
+  "watertight": true,
+  "bounds": [
+    [
+      -0.5810705423355103,
+      -0.99630206823349,
+      -0.22436077892780304
+    ],
+    [
+      0.5533773899078369,
+      0.9684741497039795,
+      0.19379141926765442
+    ]
+  ]
+}

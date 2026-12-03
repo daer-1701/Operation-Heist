@@ -76,6 +76,11 @@ namespace OperationHeist.Network
                 else _mission.RequestExtractServerRpc();
                 return;
             }
+            if (_mission != null && target.GetComponentInParent<ContractIntel>() != null)
+            {
+                _mission.RecoverIntelServerRpc();
+                return;
+            }
             var missionControl = target.GetComponentInParent<MissionControl>();
             if (_mission != null && missionControl != null)
             {
@@ -98,6 +103,12 @@ namespace OperationHeist.Network
             }
             if (carried == null)
                 target.GetComponentInParent<NetworkLootItem>()?.RequestPickupServerRpc();
+        }
+
+        internal string IntelHint()
+        {
+            var target = FindTarget();
+            return target == null ? null : target.GetComponentInParent<ContractIntel>()?.Prompt;
         }
 
         internal string BankHint()

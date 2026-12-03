@@ -43,6 +43,11 @@ namespace OperationHeist.Network
         {
             _session = NetworkManager.GetComponent<HeistNetworkSession>();
             _previousPosition = transform.position;
+            if (IsOwner)
+            {
+                _controller.MouseSensitivity = PlayerPrefs.GetFloat("OH.MouseSensitivity", .12f);
+                _controller.FieldOfView = PlayerPrefs.GetFloat("OH.FieldOfView", 75f);
+            }
             _controller.SetLocalControl(IsOwner);
             ApplyAvatar(!IsOwner);
             if (ownerHud != null) ownerHud.enabled = IsOwner;
