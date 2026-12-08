@@ -26,6 +26,16 @@ namespace OperationHeist.Player
         public string Scene { get; }
         public string CoopScene => Scene + "Coop";
         public string Briefing { get; }
+
+        public string Debrief => Id switch
+        {
+            "depot" => "Las tres copias coinciden. El dinero pasó por Banco central.",
+            "bank" => "Los pagos figuran como compras de arte. La pista lleva al museo.",
+            "museum" => "La tablilla identifica el centro de datos que ocultó las compras.",
+            "blackout" => "Los registros revelan dónde se guarda el archivo original.",
+            "finale" => "El archivo vincula cada pago con sus responsables. Las pruebas ya son públicas.",
+            _ => string.Empty
+        };
         public int BasePay { get; }
         public CampaignContract Previous => Number > 1 ? All[Number - 2] : null;
         public CampaignContract Next => Number < All.Count ? All[Number] : null;

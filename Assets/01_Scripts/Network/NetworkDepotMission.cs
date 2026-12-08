@@ -8,6 +8,12 @@ namespace OperationHeist.Network
     [DisallowMultipleComponent, RequireComponent(typeof(NetworkObject))]
     public sealed class NetworkDepotMission : NetworkBehaviour
     {
+        [ClientRpc]
+        public void ContinueClientRpc(string roomCode, bool campaign)
+        {
+            if (!IsHost) NetworkManager.GetComponent<HeistNetworkSession>().FollowHost(roomCode, campaign);
+        }
+
         private const ulong NoVaultRequester = ulong.MaxValue;
         private const float VaultConfirmationSeconds = 10f;
         [SerializeField] private NetworkLootItem[] dossiers;
@@ -36,6 +42,19 @@ namespace OperationHeist.Network
         private ContractIntel _intel;
         public bool IntelRecovered => _intelRecovered.Value;
         private NetworkList<ulong> _readyAgents;
+        private readonly System.Collections.Generic.HashSet<ulong> _settledGuests = new();
+
+        public bool WaitingForProfiles => IsHost && Payout.Available &&
+            _settledGuests.Count + 1 < NetworkManager.ConnectedClientsIds.Count;
+
+        [ServerRpc(RequireOwnership = false)]
+        public void ConfirmResultServerRpc(ServerRpcParams rpc = default)
+        {
+            ulong sender = rpc.Receive.SenderClientId;
+            if (Phase == MissionPhase.Won && Payout.Available && sender != NetworkManager.ServerClientId &&
+                NetworkManager.ConnectedClients.ContainsKey(sender))
+                _settledGuests.Add(sender);
+        }
         private readonly NetworkVariable<bool> _vaultOpen = new();
         private readonly NetworkVariable<ulong> _vaultRequester = new(NoVaultRequester);
         private float _vaultConfirmBy;
@@ -134,6 +153,7 @@ namespace OperationHeist.Network
             if (IsServer)
             {
                 _readyAgents.Clear();
+                _settledGuests.Clear();
                 NetworkManager.OnClientDisconnectCallback += RemoveReadyAgent;
                 var ignored = System.Array.ConvertAll(dossiers, item => item.transform);
                 _navigation = new GuardNavigation(_levelScene, guard.transform.position, ignored);
@@ -207,6 +227,7 @@ namespace OperationHeist.Network
 
         private void RemoveReadyAgent(ulong playerId)
         {
+            _settledGuests.Remove(playerId);
             if (IsSpawned) _readyAgents.Remove(playerId);
         }
 

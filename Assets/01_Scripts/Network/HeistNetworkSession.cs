@@ -23,6 +23,13 @@ namespace OperationHeist.Network
         private const string RelayProtocol = "dtls";
         private const string LabScene = "Heist_NetworkLab";
         private static (string Scene, RelayServerData Data)? _incomingRoom;
+        private static (string Scene, string Code, RelayServerData? HostData, bool Campaign)? _continuation;
+        public string RejoinCode { get; private set; }
+        private bool _rejoining;
+        public bool Rejoining => _rejoining;
+        public bool ContinueCampaign { get; private set; }
+        public bool Advancing { get; private set; }
+        public string AdvanceStatus { get; private set; }
 
         [SerializeField] private string defaultAddress = "127.0.0.1";
         [SerializeField] private ushort port = DefaultPort;
@@ -61,6 +68,22 @@ namespace OperationHeist.Network
 
         private void Start()
         {
+            if (_continuation.HasValue)
+            {
+                var pending = _continuation.Value;
+                _continuation = null;
+                if (pending.Scene != _coopScene) return;
+                ContinueCampaign = pending.Campaign;
+                if (pending.HostData.HasValue)
+                {
+                    _manager.NetworkConfig.ConnectionData = _scenePayload;
+                    _transport.SetRelayServerData(pending.HostData.Value);
+                    if (_manager.StartHost()) RoomCode = pending.Code;
+                    else StatusMessage = "No se pudo abrir el siguiente contrato.";
+                }
+                else StartCoroutine(RejoinChapter(pending.Code));
+                return;
+            }
             if (!_incomingRoom.HasValue) return;
             var room = _incomingRoom.Value;
             _incomingRoom = null;
@@ -164,6 +187,77 @@ namespace OperationHeist.Network
             }
         }
 
+        private System.Collections.IEnumerator RejoinChapter(string code)
+        {
+            RejoinCode = code;
+            _rejoining = true;
+            for (int attempt = 0; attempt < 3 && _rejoining; attempt++)
+            {
+                if (attempt > 0)
+                {
+                    StatusMessage = "Esperando al anfitrión…";
+                    yield return new WaitForSecondsRealtime(attempt);
+                }
+                var join = JoinOnlineRoomAsync(code);
+                while (!join.IsCompleted) yield return null;
+                while (_rejoining && (IsListening || _manager.ShutdownInProgress)) yield return null;
+            }
+            if (!_rejoining) yield break;
+            _rejoining = false;
+            StatusMessage = "No se pudo entrar. Comprueba el código con el anfitrión y pulsa Unirse.";
+        }
+
+        public async Task AdvanceAsync()
+        {
+            var next = CampaignContract.ForScene(_coopScene)?.Next;
+            if (Advancing || !IsHost || RoomCode == null || depot == null ||
+                depot.Phase != MissionPhase.Won || depot.WaitingForProfiles || next == null) return;
+            Advancing = true;
+            AdvanceStatus = "Preparando " + next.Title + "…";
+            try
+            {
+                var allocation = await RelayService.Instance.CreateAllocationAsync(MaxPlayers - 1);
+                var code = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
+                if (this == null || !IsHost || !depot.IsSpawned || depot.Phase != MissionPhase.Won) return;
+                string fullCode = next.Number + "-" + code;
+                var data = allocation.ToRelayServerData(RelayProtocol);
+                depot.ContinueClientRpc(fullCode, depot.Payout.Available);
+                StartCoroutine(SwitchChapter(next.CoopScene, fullCode, data, depot.Payout.Available));
+            }
+            catch (Exception)
+            {
+                if (this == null) return;
+                Advancing = false;
+                AdvanceStatus = "No se pudo crear la siguiente sala. Inténtalo de nuevo.";
+            }
+        }
+
+        public void FollowHost(string code, bool campaign)
+        {
+            if (Advancing || IsHost || !TryReadRoomCode(code, out var scene, out _) ||
+                scene != CampaignContract.ForScene(_coopScene)?.Next?.CoopScene) return;
+            Advancing = true;
+            AdvanceStatus = "Entrando al siguiente contrato…";
+            StartCoroutine(SwitchChapter(scene, code, null, campaign));
+        }
+
+        private System.Collections.IEnumerator SwitchChapter(string scene, string code, RelayServerData? hostData, bool campaign)
+        {
+            // Guests leave after receiving the destination. Keep the old host alive until then.
+            if (hostData.HasValue)
+            {
+                float deadline = Time.realtimeSinceStartup + 5f;
+                while (IsHost && _manager.ConnectedClientsIds.Count > 1 && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                if (!IsHost) yield break;
+            }
+            ShutdownSession();
+            while (_manager.ShutdownInProgress || IsListening) yield return null;
+            _continuation = (scene, code, hostData, campaign);
+            SceneManager.LoadSceneAsync(scene);
+            Destroy(gameObject);
+        }
+
         private bool CanConnect => !IsConnecting && !IsListening && !_manager.ShutdownInProgress;
 
         private static bool TryReadRoomCode(string roomCode, out string scene, out string relayCode)
@@ -240,6 +334,7 @@ namespace OperationHeist.Network
 
         public void ShutdownSession()
         {
+            _rejoining = false;
             if (!IsListening || _manager.ShutdownInProgress) return;
             StatusMessage = "Cerrando sesión";
             RoomCode = null;
@@ -276,6 +371,7 @@ namespace OperationHeist.Network
 
         private void OnClientConnected(ulong clientId)
         {
+            if (clientId == _manager.LocalClientId) _rejoining = false;
             StatusMessage = IsHost
                 ? "Anfitrión · " + _manager.ConnectedClientsIds.Count + "/" + MaxPlayers + " agentes"
                 : "Conectado al anfitrión";
@@ -311,6 +407,8 @@ namespace OperationHeist.Network
         private void OnServerStopped(bool wasHost)
         {
             RoomCode = null;
+            Advancing = false;
+            AdvanceStatus = null;
             StatusMessage = "Sala cerrada";
         }
     }

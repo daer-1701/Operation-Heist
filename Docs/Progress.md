@@ -168,3 +168,31 @@ La prueba del selector y la reversión de pantalla en el ejecutable Windows qued
 ## Corte para GitHub — 8 de diciembre de 2026
 
 El corte reúne el arte de los capítulos, la interfaz, la interacción mantenida y la evidencia de QA disponible. Se añadió al manifiesto la procedencia y el hash de `InteractHoldKind.cs`. La auditoría de inventario pasó con 520 archivos importables registrados. El destino solicitado es `whoJP/op-heist`, rama `main`, con integración de su commit inicial y exclusión de los archivos generados que ya ignora Git. Sigue pendiente la prueba del selector y la reversión en Windows.
+
+## Build local de Windows x64 — 8 de diciembre de 2026
+
+Unity 6000.5.6f1 generó el Player desde una copia aislada del corte `47d9e01` con las diez escenas habilitadas. El [ZIP](../Builds/OperationHeist-Windows-x64-2026-12-08.zip) contiene 244 archivos verificados por SHA-256 frente a la carpeta de salida. SHA-256 del ZIP: `64211e54ef3b0d3383909f41eb2660d8de74b349b844ead7fead928a306b61cb`.
+
+El ejecutable x64 inicializó Direct3D 11 y permaneció activo durante la prueba de arranque de 12 segundos. [Log del build](../Builds/OperationHeist-Windows-x64-2026-12-08-build.log) · [Log del Player](../Builds/OperationHeist-Windows-x64-2026-12-08-player.log). Próxima comprobación en Windows: selector de resolución, confirmación y reversión por vencimiento.
+
+## Auditoría de cierre del juego completo — 8 de diciembre de 2026
+
+Se contrastó `47d9e01` y el árbol local con el GDD v2, el plan vigente, escenas serializadas, código y resultados de QA. Las diez variantes de los cinco capítulos están habilitadas. Los relojes normales son 5, 4, 12, 14 y 16 minutos. Su suma de 51 minutos por un intento exitoso en cada capítulo refleja la configuración, sin medir la duración real con preparación y reintentos. La meta de 3–5 horas requiere ampliar y cronometrar los recorridos. El banco ya incluye cooperación en bóveda y un registro lateral. Faltan la selección entre dos puntos de entrada, la apertura individual más lenta y el botín transportable adicional. Los capítulos III–V tienen objetivos diferenciados, con dos o tres controles en secuencia y dos piezas exigidas por golpe.
+
+La campaña cooperativa acredita recompensas en perfiles elegibles. Faltan roles, equipo y avance al siguiente capítulo con la misma sala. El gesto mantenido de botín está en individual. Cooperativo conserva pulsaciones inmediatas. El menú dedicado está integrado. La base de operaciones sigue abierta en el plan y quedó fuera del último cierre de interfaz. Los briefings enlazan los golpes por texto. Quedan la puesta en escena narrativa, el cierre de campaña y la música dinámica. Las capturas de depósito, banco y Blackout muestran el montaje de arte renovado y salas todavía amplias con superficies poco diferenciadas.
+
+Se volvió a ejecutar la auditoría del manifiesto y pasó con 520 archivos. Se verificaron los XML existentes: 78 Play Mode aprobadas, 0 fallidas y 5 omitidas en el corte de HUD del día 7. Las pruebas específicas del arte aprobaron cuatro casos en el depósito y cuatro en los capítulos II–V, con un caso de red omitido en estos últimos. Relay tiene evidencia previa del flujo de sala, listo e inicio con dos procesos en un PC. Esta auditoría no ejecutó Unity ni produjo un build. El único ZIP disponible en `Builds` es el del 26 de noviembre y el enlace del README al ZIP online del 3 de diciembre no resuelve en este checkout. Hay cambios locales previos de material y configuración de Unity Services.
+
+Siguiente paso propuesto: obtener un Windows x64 del corte actual y usar Banco central como primer capítulo de aceptación en individual y online. Cronometrar las rutas y comprobar opciones de pantalla, resultados y guardado. Completar el ciclo cooperativo, validar los cinco golpes con el montaje actual y medir red y rendimiento entre PCs, incluidas cuatro plazas y recuperación de botín ante una desconexión. Antes de entregar, actualizar el README y conciliar la política de recursos con las excepciones históricas y las entradas del manifiesto.
+
+## Resultados de campaña — 8 de diciembre de 2026
+
+Cada extracción de campaña enlaza el hallazgo con el siguiente golpe y el capítulo V cierra la historia con la publicación de las pruebas. Se comparte el texto entre individual y online. Individual da prioridad al aviso de reintento si falla el guardado. La práctica online indica que no acredita premios. Se conservaron los tiempos por petición del usuario. La auditoría pasó con 520 archivos. Compilación .NET de UI y Network sin errores, con 19 advertencias en la comprobación de red y referencia temporal a Unity.Collections en MSBuild. Falta comprobar visualmente resultados en Play Mode a 720p y 1080p en ambos modos.
+
+## Continuación online — 8 de diciembre de 2026
+
+Se confirmó que resultados solo ofrecía salir. En las victorias online I–IV el anfitrión puede solicitar el siguiente capítulo. Se prepara otra asignación Relay y se comunica el destino a los invitados para abrir el lobby siguiente automáticamente. Se conserva la elección de campaña o práctica. Compilación .NET con referencia temporal a Unity.Collections, 12 advertencias y cero errores. Inventario de 520 archivos aprobado. Pendiente comprobar con dos procesos Relay el cambio de sala, especialmente si un invitado carga antes que el anfitrión, y verificar progreso de cada perfil.
+
+## Confirmación de resultados online — 8 de diciembre de 2026
+
+El anfitrión espera que cada invitado guarde el premio o confirme que el capítulo estaba bloqueado en su perfil. Al desconectarse deja de contar. Se bloquean las salidas de resultados durante el cambio de sala. El invitado intenta entrar hasta tres veces y conserva el código para reintentar manualmente. Se limitó la espera de desconexión de la sala anterior. Relojes de misión intactos. Compilación .NET con referencia temporal a Unity.Collections y auditoría de 520 archivos correctas. Pendiente probar en Unity con dos procesos, incluido un fallo de guardado y un invitado que carga primero.

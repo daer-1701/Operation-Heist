@@ -20,6 +20,9 @@ namespace OperationHeist.Network
         private GameObject _lobby;
         private GameObject _pause;
         private GameObject _results;
+        private Button _nextChapter, _resultsStop, _resultsSolo;
+        private bool _codeRestored;
+        private bool _continuationApplied;
         private Button _host;
         private Button _client;
         private Button _stop;
@@ -44,7 +47,7 @@ namespace OperationHeist.Network
         private Text _gameplayHint, _gameplayAction, _gameplayClock, _gameplayAlarm, _gameplayEmergency;
         private Text _gameplayDefense, _gameplayLoot, _gameplayHelp, _team;
         private Image _alarmRule;
-        private Text _resultsTag, _resultsTitle, _resultsBody, _resultsReward;
+        private Text _resultsTag, _resultsTitle, _resultsBody, _resultsReward, _resultsDebrief;
         private NetworkLootItem _lastCarried;
         private MissionPhase _lastPhase;
         private int _lastDeposited;
@@ -177,9 +180,13 @@ namespace OperationHeist.Network
             _resultsBody = Label(results, "Body", "", new Vector2(120, -360), new Vector2(900, 100), 22, MissionHudStyle.PaperDim);
             _resultsBody.alignment = TextAnchor.UpperLeft;
             _resultsReward = Label(results, "Reward", "", new Vector2(120, -480), new Vector2(700, 36), 22, Sage);
-            TypoButton(results, "ResultsStop", "CERRAR SESIÓN", new Vector2(120, -580), new Vector2(420, 48), 24,
+            _resultsDebrief = Label(results, "Debrief", "", new Vector2(120, -525), new Vector2(1100, 48), 20, Paper);
+            _resultsDebrief.alignment = TextAnchor.UpperLeft;
+            _nextChapter = TypoButton(results, "NextChapter", "SIGUIENTE CAPÍTULO", new Vector2(120, -580),
+                new Vector2(500, 48), 26, () => _ = _session.AdvanceAsync());
+            _resultsStop = TypoButton(results, "ResultsStop", "CERRAR SESIÓN", new Vector2(120, -655), new Vector2(420, 48), 24,
                 () => _session.ShutdownSession());
-            TypoButton(results, "ResultsSolo", "VOLVER AL CONTRATO", new Vector2(120, -650), new Vector2(420, 40), 20, ReturnToSolo);
+            _resultsSolo = TypoButton(results, "ResultsSolo", "VOLVER AL CONTRATO", new Vector2(120, -720), new Vector2(420, 40), 20, ReturnToSolo);
             _results.SetActive(false);
         }
 
@@ -263,6 +270,12 @@ namespace OperationHeist.Network
             if (_lobbyTitle != null)
                 _lobbyTitle.text = listening ? contractTitle + "  ·  ONLINE" : "SALA ONLINE";
 
+            if (!_continuationApplied && _session.ContinueCampaign && _session.IsHost && _contract != null)
+            {
+                _continuationApplied = true;
+                _campaignRequested = true;
+                _campaignEligible = CampaignProgress.OpenLocal().IsUnlocked(_contract);
+            }
             bool chooseMode = inMission && _session.IsHost && depot.Phase == MissionPhase.Briefing && _contract != null;
             _mode.gameObject.SetActive(showLobby && chooseMode);
             if (chooseMode)
@@ -276,7 +289,12 @@ namespace OperationHeist.Network
             else _codeCopiedUntil = 0f;
 
             _roomCode.gameObject.SetActive(showLobby && !listening);
-            bool canConnect = !_session.IsConnecting && !manager.ShutdownInProgress;
+            if (!_codeRestored && _session.RejoinCode != null)
+            {
+                _roomCode.text = _session.RejoinCode;
+                _codeRestored = true;
+            }
+            bool canConnect = !_session.Rejoining && !_session.IsConnecting && !manager.ShutdownInProgress;
             _roomCode.interactable = _host.interactable = _client.interactable = _solo.interactable = canConnect;
             _host.gameObject.SetActive(showLobby && !listening);
             _client.gameObject.SetActive(showLobby && !listening);
@@ -305,7 +323,17 @@ namespace OperationHeist.Network
             if (finished)
             {
                 bool won = depot.Phase == MissionPhase.Won;
-                if (won) SaveCampaignReward(depot.Payout);
+                if (won && depot.Payout.Available && _savedAttempt != depot.Payout.Attempt)
+                {
+                    SaveCampaignReward(depot.Payout);
+                    if (!_session.IsHost && _savedAttempt == depot.Payout.Attempt)
+                        depot.ConfirmResultServerRpc();
+                }
+                _resultsStop.interactable = _resultsSolo.interactable = !_session.Advancing;
+                bool hasNext = won && _contract?.Next != null;
+                _nextChapter.gameObject.SetActive(hasNext && _session.IsHost && _session.RoomCode != null);
+                _nextChapter.interactable = !_session.Advancing && !depot.WaitingForProfiles &&
+                    (!depot.Payout.Available || _savedAttempt == depot.Payout.Attempt);
                 _resultsTag.text = won ? "CONTRATO COMPLETADO" : "OPERACIÓN INTERRUMPIDA";
                 _resultsTag.color = won ? Sage : MissionHudStyle.Danger;
                 _resultsTitle.text = won ? "EXTRACCIÓN CONFIRMADA" : "OPERACIÓN FALLIDA";
@@ -313,7 +341,16 @@ namespace OperationHeist.Network
                 _resultsBody.text = won
                     ? $"Botín  {depot.Deposited}/{depot.Required}    ·    Tiempo  {MissionHudStyle.Clock(depot.Seconds)}"
                     : depot.FailureReason + $"\nBotín  {depot.Deposited}/{depot.Required}";
-                _resultsReward.text = won ? (_resultNotice ?? "") : "Cierra la sesión para volver al briefing.";
+                _resultsDebrief.text = won && depot.Payout.Available && _contract != null
+                    ? _contract.Debrief : string.Empty;
+                if (hasNext && !_session.IsHost)
+                    _resultsDebrief.text = "El anfitrión puede llevar al equipo a " + _contract.Next.Title + ".";
+                if (hasNext && depot.WaitingForProfiles)
+                    _resultsDebrief.text = "Esperando a que el equipo confirme sus resultados…";
+                if (!string.IsNullOrEmpty(_session.AdvanceStatus)) _resultsDebrief.text = _session.AdvanceStatus;
+                _resultsReward.text = won
+                    ? (_resultNotice ?? (depot.Payout.Available ? "" : "Práctica online sin recompensa de campaña."))
+                    : "Cierra la sesión para volver al briefing.";
                 return;
             }
 

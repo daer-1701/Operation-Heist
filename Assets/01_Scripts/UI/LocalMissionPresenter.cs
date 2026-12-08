@@ -417,7 +417,7 @@ namespace OperationHeist.UI
             _resultsBody.lineSpacing = 1.25f;
             _resultsReward = Label(root, "Reward", "", new Vector2(120, -480), new Vector2(700, 36), 24, Sage);
             _resultsReward.alignment = TextAnchor.MiddleLeft;
-            _resultsLink = Label(root, "Link", "", new Vector2(120, -530), new Vector2(900, 48), 20, Muted);
+            _resultsLink = Label(root, "Link", "", new Vector2(120, -530), new Vector2(1100, 72), 20, Muted);
             _resultsLink.alignment = TextAnchor.UpperLeft;
 
             _resultsNext = TypoButton(root, "NextContract", "SIGUIENTE CONTRATO", new Vector2(120, -620), new Vector2(480, 52), 28,
@@ -1374,14 +1374,13 @@ namespace OperationHeist.UI
             if (practice) _resultsReward.text = "Sin recompensa de campaña.";
             else if (_rewardSaved) _resultsReward.text = $"+{_reward.Credits} CR    /    +{_reward.Experience} XP";
             else _resultsReward.text = "Premio pendiente de guardado.";
-            if (campaignComplete)
-                _resultsLink.text = "Los cinco contratos quedan cerrados. El equipo puede volver al inicio.";
-            else if (practice)
+            if (practice)
                 _resultsLink.text = "La práctica no desbloquea el siguiente golpe.";
-            else if (contract.Next != null)
-                _resultsLink.text = "Siguiente golpe: " + contract.Next.Title + ".";
+            else if (!_rewardSaved)
+                _resultsLink.text = "Reintenta el guardado para conservar tu progreso.";
             else
-                _resultsLink.text = "";
+                _resultsLink.text = campaignComplete ? contract.Debrief :
+                    contract.Debrief + "\nSiguiente golpe: " + contract.Next.Title + ".";
             if (_resultsNext != null)
             {
                 _resultsNext.gameObject.SetActive(!practice);
