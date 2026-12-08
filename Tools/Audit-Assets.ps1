@@ -9,10 +9,13 @@ $registered = @{}
 foreach ($entry in $manifest) {
     if ($registered.ContainsKey($entry.path)) { $problems.Add("Duplicado: $($entry.path)") }
     $registered[$entry.path] = $entry
-    if ($entry.origin -notin @('original-project', 'engine-configuration')) {
+    if ($entry.origin -notin @('original-project', 'engine-configuration', 'third-party-free')) {
         $problems.Add("Origen no permitido: $($entry.path)")
     }
     if (-not $entry.method -or -not $entry.provenance) { $problems.Add("Falta procedencia: $($entry.path)") }
+    if ($entry.origin -eq 'third-party-free' -and $entry.provenance -notmatch 'https?://') {
+        $problems.Add("Falta enlace al recurso de terceros: $($entry.path)")
+    }
 }
 $files = @(Get-ChildItem -LiteralPath $assetsRoot -File -Recurse | Where-Object { $_.Extension -ne '.meta' })
 foreach ($file in $files) {

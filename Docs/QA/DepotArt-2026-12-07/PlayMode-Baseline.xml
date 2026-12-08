@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:48Z" duration="2,2167254">
+  <test-suite type="TestSuite" id="1110" name="Operation Heist" fullname="Operation Heist" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:48Z" duration="2.216725" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1104" name="OperationHeist.Player.PlayModeTests.dll" fullname="D:/Operation-Heist/DepotArtWork/UnityCheck/Library/ScriptAssemblies/OperationHeist.Player.PlayModeTests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:48Z" duration="2.187987" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24008" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1105" name="OperationHeist" fullname="OperationHeist" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:48Z" duration="2.178986" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1106" name="Tests" fullname="OperationHeist.Tests" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:48Z" duration="2.168093" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1042" name="LocalMvpSceneTests" fullname="OperationHeist.Tests.LocalMvpSceneTests" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:47Z" duration="1.554114" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1045" name="DepotBootsPausesFailsAndRestartsWithRealUi" fullname="OperationHeist.Tests.LocalMvpSceneTests.DepotBootsPausesFailsAndRestartsWithRealUi" methodname="DepotBootsPausesFailsAndRestartsWithRealUi" classname="OperationHeist.Tests.LocalMvpSceneTests" runstate="Runnable" seed="1423367340" result="Failed" start-time="2026-12-08 03:12:46Z" end-time="2026-12-08 03:12:47Z" duration="1.519810" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: Lost
+  But was:  Playing
+]]></message>
+                <stack-trace><![CDATA[at OperationHeist.Tests.LocalMvpSceneTests+<DepotBootsPausesFailsAndRestartsWithRealUi>d__2.MoveNext () [0x002af] in D:\Operation-Heist\DepotArtWork\UnityCheck\Assets\01_Scripts\Tests\PlayMode\LocalMvpSceneTests.cs:103
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1046" name="MissionSetTests" fullname="OperationHeist.Tests.MissionSetTests" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-08 03:12:47Z" end-time="2026-12-08 03:12:48Z" duration="0.600551" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1050" name="BankContractOpensVaultAndExtractsThroughRealScene" fullname="OperationHeist.Tests.MissionSetTests.BankContractOpensVaultAndExtractsThroughRealScene" methodname="BankContractOpensVaultAndExtractsThroughRealScene" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="1472914247" result="Failed" start-time="2026-12-08 03:12:47Z" end-time="2026-12-08 03:12:48Z" duration="0.427820" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at OperationHeist.Tests.MissionSetTests+<BankContractOpensVaultAndExtractsThroughRealScene>d__3.MoveNext () [0x0022c] in D:\Operation-Heist\DepotArtWork\UnityCheck\Assets\01_Scripts\Tests\PlayMode\MissionSetTests.cs:98
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1051" name="BankTimeoutAndReturnToDepot" fullname="OperationHeist.Tests.MissionSetTests.BankTimeoutAndReturnToDepot" methodname="BankTimeoutAndReturnToDepot" classname="OperationHeist.Tests.MissionSetTests" runstate="Runnable" seed="1880673876" result="Failed" start-time="2026-12-08 03:12:48Z" end-time="2026-12-08 03:12:48Z" duration="0.169499" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: Lost
+  But was:  Playing
+]]></message>
+                <stack-trace><![CDATA[at OperationHeist.Tests.MissionSetTests+<BankTimeoutAndReturnToDepot>d__4.MoveNext () [0x0008c] in D:\Operation-Heist\DepotArtWork\UnityCheck\Assets\01_Scripts\Tests\PlayMode\MissionSetTests.cs:158
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: C:/Users/julio/AppData/LocalLow/DefaultCompany/Operation Heist\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

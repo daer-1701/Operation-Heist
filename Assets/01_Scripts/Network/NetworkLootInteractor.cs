@@ -105,19 +105,34 @@ namespace OperationHeist.Network
                 target.GetComponentInParent<NetworkLootItem>()?.RequestPickupServerRpc();
         }
 
-        internal string IntelHint()
+        internal string FocusedHint(NetworkLootItem carried)
         {
-            var target = FindTarget();
-            return target == null ? null : target.GetComponentInParent<ContractIntel>()?.Prompt;
-        }
-
-        internal string BankHint()
-        {
+            if (_mission == null) return null;
             Collider target = FindTarget();
             if (target == null) return null;
-            var control = target.GetComponentInParent<BankSecuritySwitch>();
-            if (control != null) return _mission.BankPrompt(control);
-            return target.GetComponentInParent<BankVaultAccess>() == null ? null : _mission.BankVaultPrompt(OwnerClientId);
+            if (_mission.IsTerminal(target))
+            {
+                if (carried != null) return "[E] Entregar carga";
+                return _mission.Deposited == _mission.Required ? "[E] Evacuar" : null;
+            }
+
+            var intel = target.GetComponentInParent<ContractIntel>();
+            if (intel != null) return intel.Prompt;
+
+            var step = target.GetComponentInParent<MissionControl>();
+            if (step != null)
+                return step.Action == _mission.CurrentInstruction ? step.Prompt : null;
+
+            if (_mission.IsBank)
+            {
+                var control = target.GetComponentInParent<BankSecuritySwitch>();
+                if (control != null) return _mission.BankPrompt(control);
+                if (target.GetComponentInParent<BankVaultAccess>() != null) return _mission.BankVaultPrompt(OwnerClientId);
+            }
+
+            var loot = target.GetComponentInParent<NetworkLootItem>();
+            return carried == null && loot != null && loot.State == NetworkLootState.Available
+                ? "[E] Recoger " + loot.DisplayName : null;
         }
 
         private Collider FindTarget()

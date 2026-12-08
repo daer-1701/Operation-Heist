@@ -4,7 +4,7 @@ Actualizado el 26 de noviembre de 2026. El alcance vigente es el juego completo 
 
 ## Resultado esperado
 
-Campaña de cinco capítulos: Primer trabajo, Banco central, Sombras del museo, Blackout y El golpe perfecto. Práctica individual y cooperativo privado de hasta cuatro agentes, preparación de contratos, equipamiento/roles, sigilo con consecuencias, objetivos y extracción, recompensas, mejoras y progreso guardado. Todo el contenido del juego será original, con procedencia registrada.
+Campaña de cinco capítulos: Primer trabajo, Banco central, Sombras del museo, Blackout y El golpe perfecto. Práctica individual y cooperativo privado de hasta cuatro agentes, preparación de contratos, equipamiento/roles, sigilo con consecuencias, objetivos y extracción, recompensas, mejoras y progreso guardado. El contenido registra su procedencia y la selección de modelos 3D de terceros se rige por la [política de recursos](GDD-AssetPolicy.md).
 
 El tablero individual enlaza los cinco contratos y guarda progreso, créditos y equipo. Cada misión cuenta con una variante cooperativa online por código. El estado de listo, IA, alarma y objetivos se replican. La campaña cooperativa acredita créditos, XP y desbloqueos desde cada perfil local. Quedan la preparación de roles y equipo en cooperativo y la transición entre capítulos en equipo. El pulido de los recorridos, la base de operaciones, los objetivos opcionales y la aceptación entre PCs siguen abiertos.
 

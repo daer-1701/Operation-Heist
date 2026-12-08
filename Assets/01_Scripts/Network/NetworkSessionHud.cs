@@ -1,4 +1,5 @@
 using OperationHeist.Player;
+using OperationHeist.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 
 namespace OperationHeist.Network
 {
-    /// <summary>Minimal Host/Client controls driven by real session state.</summary>
+    /// <summary>AW2-style host/client lobby, pause and mission HUD driven by real session state.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(HeistNetworkSession))]
     public sealed class NetworkSessionHud : MonoBehaviour
     {
@@ -16,7 +17,9 @@ namespace OperationHeist.Network
         private CampaignContract _contract;
         private Scene _lobbyScene;
         private GameObject _eventSystem;
-        private RectTransform _panel;
+        private GameObject _lobby;
+        private GameObject _pause;
+        private GameObject _results;
         private Button _host;
         private Button _client;
         private Button _stop;
@@ -30,13 +33,18 @@ namespace OperationHeist.Network
         private Text _reticle;
         private Canvas _canvas;
         private Text _status;
+        private Text _lobbyTitle;
         private InputField _roomCode;
         private Button _copyCode;
         private Text _copyLabel;
         private float _codeCopiedUntil;
         private Font _font;
         private AudioSource _feedback;
-        private Text _team;
+        private GameObject _gameplayHud;
+        private Text _gameplayHint, _gameplayAction, _gameplayClock, _gameplayAlarm, _gameplayEmergency;
+        private Text _gameplayDefense, _gameplayLoot, _gameplayHelp, _team;
+        private Image _alarmRule;
+        private Text _resultsTag, _resultsTitle, _resultsBody, _resultsReward;
         private NetworkLootItem _lastCarried;
         private MissionPhase _lastPhase;
         private int _lastDeposited;
@@ -49,18 +57,16 @@ namespace OperationHeist.Network
         private System.Guid _savedAttempt;
         private string _resultNotice;
         private float _nextSave;
-        private static readonly Color Amber = new(.96f, .78f, .48f);
-        private static readonly Color Paper = new(.90f, .94f, .93f);
-        private static readonly Color Muted = new(.66f, .74f, .75f);
-        private static readonly Color Ink = new(.045f, .060f, .063f, .94f);
-        private static readonly Color Teal = new(.36f, .72f, .65f);
+        private static readonly Color Paper = MissionHudStyle.Paper;
+        private static readonly Color Muted = MissionHudStyle.Muted;
+        private static readonly Color Sage = MissionHudStyle.Sage;
 
         private void Awake()
         {
             _session = GetComponent<HeistNetworkSession>();
             _lobbyScene = gameObject.scene;
             _contract = CampaignContract.ForScene(_lobbyScene.name);
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _font = MissionHudStyle.ResolveFont();
             _feedback = ContractSfx.CreateSource(gameObject, false);
             Build();
         }
@@ -98,44 +104,119 @@ namespace OperationHeist.Network
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = .5f;
 
-            _panel = Box(root.transform, "Panel", new Vector2(24, -24), new Vector2(560, 262), Ink);
-            Box(_panel, "SessionAccent", Vector2.zero, new Vector2(560, 4), Teal).GetComponent<Image>().raycastTarget = false;
-            string title = _contract == null ? "OPERATION HEIST  /  RED" : _contract.Title.ToUpperInvariant() + "  ·  ONLINE";
-            Label(_panel, "Title", title, new Vector2(18, -16), new Vector2(520, 28), 22, Amber).fontStyle = FontStyle.Bold;
-            _status = Label(_panel, "Status", "", new Vector2(18, -54), new Vector2(520, 48), 20, Paper);
-            _hint = Label(_panel, "Hint", "", new Vector2(18, -108), new Vector2(520, 52), 19, Muted);
-            _team = Label(_panel, "Team", "", new Vector2(18, -167), new Vector2(520, 27), 19, Teal);
-            _roomCode = Field(_panel, "RoomCode", new Vector2(18, -165), new Vector2(520, 34), "Código de sala");
-            _host = Button(_panel, "Host", "CREAR SALA", new Vector2(18, -207), new Vector2(164, 40),
+            BuildLobby(root.transform);
+            BuildPause(root.transform);
+            BuildResults(root.transform);
+            string title = _contract == null ? "OPERATION HEIST" : _contract.Title.ToUpperInvariant();
+            BuildGameplayHud(root.transform, title);
+        }
+
+        private void BuildLobby(Transform parent)
+        {
+            var lobby = Box(parent, "Lobby", Vector2.zero, Vector2.zero, MissionHudStyle.Overlay);
+            Stretch(lobby);
+            _lobby = lobby.gameObject;
+
+            MissionHudStyle.KeyBadge(lobby, "ESC", new Vector2(0, 1), new Vector2(64, -48), 24f);
+            _lobbyTitle = Label(lobby, "Title", "SALA ONLINE", new Vector2(108, -48), new Vector2(700, 32), 22, Paper);
+            Label(lobby, "Brand", "OPERATION HEIST", new Vector2(64, -100), new Vector2(600, 36), 28, Sage);
+
+            _status = Label(lobby, "Status", "", new Vector2(64, -180), new Vector2(900, 56), 22, Paper);
+            _status.alignment = TextAnchor.UpperLeft;
+            _hint = Label(lobby, "Hint", "", new Vector2(64, -250), new Vector2(900, 56), 18, Muted);
+            _hint.alignment = TextAnchor.UpperLeft;
+
+            _roomCode = Field(lobby, "RoomCode", new Vector2(64, -340), new Vector2(520, 44), "CÓDIGO DE SALA");
+            _host = TypoButton(lobby, "Host", "CREAR SALA", new Vector2(64, -420), new Vector2(420, 48), 28,
                 () => _ = _session.CreateOnlineRoomAsync());
-            _client = Button(_panel, "Client", "UNIRSE", new Vector2(196, -207), new Vector2(164, 40),
+            _client = TypoButton(lobby, "Client", "UNIRSE", new Vector2(64, -480), new Vector2(420, 44), 24,
                 () => _ = _session.JoinOnlineRoomAsync(_roomCode.text));
-            _copyCode = Button(_panel, "CopyRoomCode", "", new Vector2(18, -277), new Vector2(520, 40),
-                CopyRoomCode);
-            _copyLabel = _copyCode.GetComponentInChildren<Text>();
-            _solo = Button(_panel, "Solo", "VOLVER", new Vector2(374, -207), new Vector2(164, 40),
-                ReturnToSolo);
-            _start = Button(_panel, "StartMission", "INICIAR MISIÓN", new Vector2(18, -165), new Vector2(244, 40), () => _session.Depot.StartMission(_campaignRequested));
-            _ready = Button(_panel, "Ready", "ESTOY LISTO", new Vector2(18, -165), new Vector2(244, 40),
-                () => _session.Depot.SetReadyServerRpc(!_session.Depot.IsReady(_session.Manager.LocalClientId)));
-            _readyLabel = _ready.GetComponentInChildren<Text>();
-            _resume = Button(_panel, "Resume", "REANUDAR", new Vector2(18, -165), new Vector2(244, 40),
-                () => _localMotor?.Resume());
-            _stop = Button(_panel, "Stop", "CERRAR SESIÓN", new Vector2(294, -165), new Vector2(244, 40), () => _session.ShutdownSession());
+            _solo = TypoButton(lobby, "Solo", "‹  VOLVER AL CONTRATO", new Vector2(64, -560), new Vector2(480, 40), 20, ReturnToSolo);
 
-            _mode = Button(_panel, "CampaignMode", "", new Vector2(18, -230), new Vector2(520, 39),
+            _copyCode = TypoButton(lobby, "CopyRoomCode", "COPIAR CÓDIGO", new Vector2(64, -340), new Vector2(640, 44), 22, CopyRoomCode);
+            _copyLabel = _copyCode.GetComponentInChildren<Text>();
+            _mode = TypoButton(lobby, "CampaignMode", "MODO   PRÁCTICA ONLINE", new Vector2(64, -410), new Vector2(720, 44), 22,
                 () =>
                 {
                     _campaignRequested = !_campaignRequested;
                     _campaignEligible = !_campaignRequested || CampaignProgress.OpenLocal().IsUnlocked(_contract);
                 });
             _modeLabel = _mode.GetComponentInChildren<Text>();
-            _reticle = Label(root.transform, "Reticle", "+", Vector2.zero, new Vector2(32, 32), 25, Color.white);
-            var center = _reticle.rectTransform;
-            center.anchorMin = center.anchorMax = center.pivot = Vector2.one * .5f;
-            center.anchoredPosition = Vector2.zero;
-            _reticle.alignment = TextAnchor.MiddleCenter;
+            _start = TypoButton(lobby, "StartMission", "EMPEZAR MISIÓN", new Vector2(64, -480), new Vector2(480, 52), 28,
+                () => _session.Depot.StartMission(_campaignRequested));
+            _ready = TypoButton(lobby, "Ready", "ESTOY LISTO", new Vector2(64, -480), new Vector2(480, 52), 28,
+                () => _session.Depot.SetReadyServerRpc(!_session.Depot.IsReady(_session.Manager.LocalClientId)));
+            _readyLabel = _ready.GetComponentInChildren<Text>();
+            _stop = TypoButton(lobby, "Stop", "CERRAR SESIÓN", new Vector2(64, -560), new Vector2(420, 40), 20,
+                () => _session.ShutdownSession());
+        }
+
+        private void BuildPause(Transform parent)
+        {
+            var pause = Box(parent, "PauseMenu", Vector2.zero, Vector2.zero, MissionHudStyle.Overlay);
+            Stretch(pause);
+            _pause = pause.gameObject;
+            _resume = TypoButton(pause, "Resume", "REANUDAR", new Vector2(120, -300), new Vector2(640, 64), 48,
+                () => _localMotor?.Resume());
+            TypoButton(pause, "PauseStop", "CERRAR SESIÓN", new Vector2(120, -420), new Vector2(480, 40), 22,
+                () => _session.ShutdownSession());
+            TypoButton(pause, "PauseSolo", "VOLVER AL CONTRATO", new Vector2(120, -480), new Vector2(480, 40), 22, ReturnToSolo);
+            _pause.SetActive(false);
+        }
+
+        private void BuildResults(Transform parent)
+        {
+            var results = Box(parent, "Results", Vector2.zero, Vector2.zero, MissionHudStyle.Overlay);
+            Stretch(results);
+            _results = results.gameObject;
+            _resultsTag = Label(results, "Tag", "CONTRATO COMPLETADO", new Vector2(120, -220), new Vector2(900, 32), 20, Sage);
+            _resultsTitle = Label(results, "Title", "EXTRACCIÓN CONFIRMADA", new Vector2(120, -270), new Vector2(1100, 64), 48, Paper);
+            _resultsTitle.fontStyle = FontStyle.Bold;
+            _resultsBody = Label(results, "Body", "", new Vector2(120, -360), new Vector2(900, 100), 22, MissionHudStyle.PaperDim);
+            _resultsBody.alignment = TextAnchor.UpperLeft;
+            _resultsReward = Label(results, "Reward", "", new Vector2(120, -480), new Vector2(700, 36), 22, Sage);
+            TypoButton(results, "ResultsStop", "CERRAR SESIÓN", new Vector2(120, -580), new Vector2(420, 48), 24,
+                () => _session.ShutdownSession());
+            TypoButton(results, "ResultsSolo", "VOLVER AL CONTRATO", new Vector2(120, -650), new Vector2(420, 40), 20, ReturnToSolo);
+            _results.SetActive(false);
+        }
+
+        private void BuildGameplayHud(Transform parent, string title)
+        {
+            var hud = new GameObject("MissionHUD", typeof(RectTransform)).GetComponent<RectTransform>();
+            hud.SetParent(parent, false);
+            Stretch(hud);
+            _gameplayHud = hud.gameObject;
+            _gameplayHud.SetActive(false);
+
+            MissionHudStyle.Label(hud, "Contract", _font, MissionHudStyle.TopLeft, new Vector2(40, -36),
+                new Vector2(750, 28), 18, MissionHudStyle.Sage, TextAnchor.MiddleLeft, title);
+            _gameplayHint = MissionHudStyle.Label(hud, "Objective", _font, MissionHudStyle.TopLeft, new Vector2(40, -66),
+                new Vector2(740, 90), 20, MissionHudStyle.PaperDim, TextAnchor.UpperLeft);
+            _gameplayClock = MissionHudStyle.Label(hud, "Clock", _font, MissionHudStyle.TopRight, new Vector2(-40, -30),
+                new Vector2(340, 44), 36, MissionHudStyle.Paper, TextAnchor.MiddleRight);
+            _gameplayAlarm = MissionHudStyle.Label(hud, "Alarm", _font, MissionHudStyle.TopRight, new Vector2(-40, -74),
+                new Vector2(340, 24), 16, MissionHudStyle.Muted, TextAnchor.MiddleRight);
+            _alarmRule = Box(hud, "AlarmRule", new Vector2(-40, -68), new Vector2(120, 1), MissionHudStyle.Line).GetComponent<Image>();
+            var alarmRect = _alarmRule.rectTransform;
+            alarmRect.anchorMin = alarmRect.anchorMax = alarmRect.pivot = MissionHudStyle.TopRight;
+            _gameplayEmergency = MissionHudStyle.Label(hud, "Emergency", _font, MissionHudStyle.TopLeft, new Vector2(40, -88),
+                new Vector2(520, 28), 18, MissionHudStyle.Danger, TextAnchor.MiddleLeft);
+            _team = MissionHudStyle.Label(hud, "Team", _font, Vector2.right, new Vector2(-40, 36),
+                new Vector2(520, 26), 17, MissionHudStyle.Muted, TextAnchor.MiddleRight);
+            _gameplayLoot = MissionHudStyle.Label(hud, "Loot", _font, Vector2.right, new Vector2(-40, 68),
+                new Vector2(380, 28), 20, MissionHudStyle.Paper, TextAnchor.MiddleRight);
+            _gameplayDefense = MissionHudStyle.Label(hud, "Defense", _font, MissionHudStyle.BottomLeft, new Vector2(40, 92),
+                new Vector2(760, 26), 17, MissionHudStyle.Muted, TextAnchor.MiddleLeft);
+            _gameplayHelp = MissionHudStyle.Label(hud, "Help", _font, MissionHudStyle.BottomCenter, new Vector2(0, 120),
+                new Vector2(760, 26), 16, MissionHudStyle.Muted, TextAnchor.MiddleCenter,
+                "MANTÉN F JUNTO A UN ALIADO DERRIBADO PARA REANIMARLO.");
+            _reticle = MissionHudStyle.Label(hud, "Reticle", _font, MissionHudStyle.Center, Vector2.zero,
+                new Vector2(32, 32), 24, MissionHudStyle.Paper, TextAnchor.MiddleCenter, "·");
+            _gameplayAction = MissionHudStyle.Label(hud, "Prompt", _font, MissionHudStyle.Center, new Vector2(0, -46),
+                new Vector2(850, 36), 22, MissionHudStyle.Paper, TextAnchor.MiddleCenter);
         }
 
         private void CopyRoomCode()
@@ -147,9 +228,11 @@ namespace OperationHeist.Network
 
         private void ReturnToSolo()
         {
-            if (_session.IsConnecting || _session.IsListening || _session.Manager.ShutdownInProgress) return;
-            Destroy(_session.gameObject);
-            SceneManager.LoadScene((_contract ?? CampaignContract.Depot).Scene);
+            if (_session.IsConnecting || _session.Manager.ShutdownInProgress) return;
+            var scene = (_contract ?? CampaignContract.Depot).Scene;
+            if (_session.IsListening) _session.ShutdownSession();
+            if (_session != null) Destroy(_session.gameObject);
+            SceneManager.LoadScene(scene);
         }
 
         private void Refresh()
@@ -163,74 +246,89 @@ namespace OperationHeist.Network
             _localMotor = player == null ? null : player.GetComponent<NetworkPlayerMotor>();
             bool playing = _localMotor != null && _localMotor.IsPlaying;
             bool menuOpen = playing && _localMotor.MenuOpen;
-            bool aiming = playing && _localMotor.Controller.IsCursorCaptured;
-            bool showActions = listening && (!playing || menuOpen);
+            bool aiming = playing && !menuOpen && _localMotor.Controller.IsCursorCaptured;
+            bool finished = inMission && (depot.Phase == MissionPhase.Won || depot.Phase == MissionPhase.Lost);
+            bool showGameplay = inMission && playing && !menuOpen && depot.Phase == MissionPhase.Playing;
+            bool showLobby = !playing && !finished;
+            bool showPause = menuOpen && !finished;
+            bool showResults = finished;
+
+            _lobby.SetActive(showLobby);
+            _pause.SetActive(showPause);
+            _results.SetActive(showResults);
+            _gameplayHud.SetActive(showGameplay);
             _reticle.enabled = aiming;
+
+            string contractTitle = _contract == null ? "OPERATION HEIST" : _contract.Title.ToUpperInvariant();
+            if (_lobbyTitle != null)
+                _lobbyTitle.text = listening ? contractTitle + "  ·  ONLINE" : "SALA ONLINE";
+
             bool chooseMode = inMission && _session.IsHost && depot.Phase == MissionPhase.Briefing && _contract != null;
-            _mode.gameObject.SetActive(chooseMode);
+            _mode.gameObject.SetActive(showLobby && chooseMode);
             if (chooseMode)
-                _modeLabel.text = _campaignRequested ? "MODO   CAMPAÑA COOPERATIVA" : "MODO   PRÁCTICA ONLINE";
-            bool shareCode = showActions && !playing && _session.RoomCode != null &&
+                _modeLabel.text = _campaignRequested ? "MODO   CAMPAÑA COOPERATIVA   ›" : "MODO   PRÁCTICA ONLINE   ›";
+
+            bool shareCode = showLobby && !playing && _session.RoomCode != null &&
                 (depot == null || depot.Phase == MissionPhase.Briefing);
             _copyCode.gameObject.SetActive(shareCode);
             if (shareCode)
-            {
-                float copyY = chooseMode ? -277 : -215;
-                _copyCode.GetComponent<RectTransform>().anchoredPosition = new Vector2(18, copyY);
                 _copyLabel.text = _session.RoomCode + (Time.unscaledTime < _codeCopiedUntil ? "   ·   COPIADO" : "   ·   COPIAR CÓDIGO");
-            }
             else _codeCopiedUntil = 0f;
-            _panel.sizeDelta = new Vector2(560, shareCode ? (chooseMode ? 333 : 272) :
-                chooseMode ? 285 : !listening ? 262 : showActions || playing ? 220 : 162);
-            _team.gameObject.SetActive(inMission && playing && !showActions);
-            _roomCode.gameObject.SetActive(!listening);
+
+            _roomCode.gameObject.SetActive(showLobby && !listening);
             bool canConnect = !_session.IsConnecting && !manager.ShutdownInProgress;
             _roomCode.interactable = _host.interactable = _client.interactable = _solo.interactable = canConnect;
-            _host.gameObject.SetActive(!listening);
-            _client.gameObject.SetActive(!listening);
-            _stop.gameObject.SetActive(showActions);
-            _resume.gameObject.SetActive(menuOpen);
-            _solo.gameObject.SetActive(!listening && _session.Depot != null);
-            _start.gameObject.SetActive(inMission && _session.IsHost && depot.Phase == MissionPhase.Briefing);
-            _ready.gameObject.SetActive(inMission && !_session.IsHost && depot.Phase == MissionPhase.Briefing && player != null);
+            _host.gameObject.SetActive(showLobby && !listening);
+            _client.gameObject.SetActive(showLobby && !listening);
+            _solo.gameObject.SetActive(showLobby && !listening && _session.Depot != null);
+            _stop.gameObject.SetActive(showLobby && listening);
+            _resume.gameObject.SetActive(showPause);
+            _start.gameObject.SetActive(showLobby && inMission && _session.IsHost && depot.Phase == MissionPhase.Briefing);
+            _ready.gameObject.SetActive(showLobby && inMission && !_session.IsHost && depot.Phase == MissionPhase.Briefing && player != null);
             if (_ready.gameObject.activeSelf) _readyLabel.text = depot.IsReady(manager.LocalClientId) ? "CANCELAR LISTO" : "ESTOY LISTO";
             _start.interactable = !_session.Manager.ShutdownInProgress;
             _stop.interactable = !_session.Manager.ShutdownInProgress;
+
             var events = EventSystem.current;
             if (events != null)
             {
                 var selected = events.currentSelectedGameObject;
-                if (playing && !menuOpen && selected != null) events.SetSelectedGameObject(null);
-                else if ((!listening || showActions) && (selected == null || !selected.activeInHierarchy))
+                if (playing && !menuOpen && !finished && selected != null) events.SetSelectedGameObject(null);
+                else if (showPause && (selected == null || !selected.activeInHierarchy))
+                    events.SetSelectedGameObject(_resume.gameObject);
+                else if (showLobby && (selected == null || !selected.activeInHierarchy))
                     events.SetSelectedGameObject(!listening ? (canConnect ? _host.gameObject : null) :
-                        _start.gameObject.activeSelf ? _start.gameObject : _ready.gameObject.activeSelf ? _ready.gameObject :
-                        menuOpen ? _resume.gameObject : _stop.gameObject);
+                        _start.gameObject.activeSelf ? _start.gameObject :
+                        _ready.gameObject.activeSelf ? _ready.gameObject : _stop.gameObject);
+            }
+
+            if (finished)
+            {
+                bool won = depot.Phase == MissionPhase.Won;
+                if (won) SaveCampaignReward(depot.Payout);
+                _resultsTag.text = won ? "CONTRATO COMPLETADO" : "OPERACIÓN INTERRUMPIDA";
+                _resultsTag.color = won ? Sage : MissionHudStyle.Danger;
+                _resultsTitle.text = won ? "EXTRACCIÓN CONFIRMADA" : "OPERACIÓN FALLIDA";
+                _resultsTitle.color = won ? Paper : MissionHudStyle.Danger;
+                _resultsBody.text = won
+                    ? $"Botín  {depot.Deposited}/{depot.Required}    ·    Tiempo  {MissionHudStyle.Clock(depot.Seconds)}"
+                    : depot.FailureReason + $"\nBotín  {depot.Deposited}/{depot.Required}";
+                _resultsReward.text = won ? (_resultNotice ?? "") : "Cierra la sesión para volver al briefing.";
+                return;
             }
 
             if (inMission && depot.Phase != MissionPhase.Briefing)
             {
-                _status.text = depot.Phase switch
-                {
-                    MissionPhase.Won => "EXTRACCIÓN CONFIRMADA · Equipo a salvo",
-                    MissionPhase.Lost => "OPERACIÓN INTERRUMPIDA · " +
-                        depot.FailureReason,
-                    _ => $"BOTÍN  {depot.Deposited}/{depot.Required}   ·   " +
-                        $"{depot.Seconds / 60:00}:{depot.Seconds % 60:00} · ALERTA {depot.AlarmLevel}"
-                };
+                _status.text = $"BOTÍN  {depot.Deposited}/{depot.Required}   ·   {MissionHudStyle.Clock(depot.Seconds)} · ALERTA {depot.AlarmLevel}";
                 if (depot.Phase == MissionPhase.Playing && player != null)
                 {
                     var defense = player.GetComponent<NetworkReviveInteractor>();
-                    _status.text += "\nQ DEFENSA " + defense.DefenseUses + "/3 · " + Mathf.CeilToInt(defense.DefenseCooldown) +
+                    _gameplayDefense.text = "Q DEFENSA " + defense.DefenseUses + "/3 · " + Mathf.CeilToInt(defense.DefenseCooldown) +
                         "s · REFUERZOS " + depot.ReinforcementCount;
-                }
-                if (depot.Phase == MissionPhase.Won)
-                {
-                    SaveCampaignReward(depot.Payout);
-                    if (!string.IsNullOrEmpty(_resultNotice)) _status.text += "\n" + _resultNotice;
                 }
                 var carried = player == null ? null : NetworkLootItem.FindCarried(manager, player.OwnerClientId);
                 UpdateFeedback(depot, carried);
-                if (playing && !showActions)
+                if (playing)
                 {
                     int allies = 0;
                     int down = 0;
@@ -243,32 +341,51 @@ namespace OperationHeist.Network
                     _team.text = allies == 0 ? "Sin compañeros conectados" :
                         $"Equipo · {allies - down}/{allies} compañeros en pie";
                 }
-                _hint.text = depot.Phase != MissionPhase.Playing ? "Cierra la sesión para volver al briefing." :
-                    carried != null ? $"CARGA: {carried.DisplayName}\nE en terminal · G devuelve la carga" :
-                    depot.Deposited == depot.Required ? (depot.IsBank ? "Entra en la zona del terminal y pulsa E para evacuar." :
-                        "Reúne al equipo ante el terminal.\nMíralo y pulsa E para evacuar.") :
-                    depot.IsBank ? GetBankHint(depot, aiming) :
-                    depot.CurrentInstruction ?? "Recoge el botín y llévalo al terminal.";
+                string instruction = GetGameplayInstruction(depot, carried);
+                _hint.text = instruction;
                 if (depot.Phase == MissionPhase.Playing)
                 {
-                    string intelPrompt = aiming ? _localMotor.GetComponent<NetworkLootInteractor>().IntelHint() : null;
-                    if (intelPrompt != null) _hint.text = intelPrompt;
                     var health = player == null ? null : player.GetComponent<NetworkPlayerHealth>();
-                    if (health != null && health.ReplicatedIncapacitated)
+                    bool incapacitated = health != null && health.ReplicatedIncapacitated;
+                    if (incapacitated)
                     {
                         if (!health.LocalHealth.IsAlive) _hint.text = "Fuera de combate. Espera la extracción del equipo.";
                         else if (manager.SpawnManager.PlayerObjects.Count == 1)
-                            _hint.text = health.SelfRecoveryAvailable ? "Mantén F para recuperarte (3s). Un uso por misión."
+                            _hint.text = health.SelfRecoveryAvailable ? "Mantén F para recuperarte. Un uso por misión."
                                 : "Sin recuperaciones disponibles.";
                         else _hint.text = "Derribado. Un compañero debe acercarse y mantener F.";
                     }
-                    else if (health != null && health.ReviveProgress > 0f)
-                        _hint.text = "Reanimando · " + health.ReviveProgress.ToString("0.0") + "/3s · Mantén F";
-                    else _hint.text = "Mantén F junto a un aliado derribado para reanimarlo.\n" +
-                        (depot.AlarmLevel == 3 ? "EVACUACIÓN DE EMERGENCIA · " + depot.EmergencyRemaining + "s" : _hint.text.Split('\n')[0]);
+                    bool reviving = !incapacitated && health != null && health.ReviveProgress > 0f;
+                    if (reviving) _hint.text = "Reanimando · mantén F";
+
+                    if (showGameplay)
+                    {
+                        _gameplayClock.text = MissionHudStyle.Clock(depot.Seconds);
+                        _gameplayClock.color = depot.Seconds <= 10 ? MissionHudStyle.Danger
+                            : depot.Seconds <= 60 ? new Color(.92f, .72f, .42f) : MissionHudStyle.Paper;
+                        _gameplayLoot.text = $"BOTÍN  {depot.Deposited}/{depot.Required}";
+                        _gameplayAlarm.text = $"ALARMA {depot.AlarmLevel}";
+                        bool emergency = depot.AlarmLevel == 3;
+                        _gameplayAlarm.color = emergency ? MissionHudStyle.Danger : MissionHudStyle.Muted;
+                        if (_alarmRule != null)
+                            _alarmRule.color = emergency ? MissionHudStyle.Danger : MissionHudStyle.Line;
+                        _gameplayEmergency.enabled = emergency || depot.Seconds <= 60;
+                        if (emergency)
+                            _gameplayEmergency.text = "EVACUACIÓN DE EMERGENCIA  ·  " + MissionHudStyle.Clock(depot.EmergencyRemaining);
+                        else if (depot.Seconds <= 10)
+                            _gameplayEmergency.text = "ÚLTIMOS SEGUNDOS";
+                        else if (depot.Seconds <= 60)
+                            _gameplayEmergency.text = "QUEDA MENOS DE UN MINUTO";
+                        _gameplayHint.text = incapacitated || reviving ? _hint.text : instruction;
+                        _gameplayHelp.enabled = !incapacitated && !reviving;
+                        _gameplayAction.text = aiming && !incapacitated && !reviving
+                            ? _localMotor.GetComponent<NetworkLootInteractor>()?.FocusedHint(carried) ?? "" : "";
+                        _reticle.color = _gameplayAction.text.Length > 0 ? MissionHudStyle.Paper : MissionHudStyle.PaperDim;
+                    }
                 }
                 return;
             }
+
             _lastPhase = MissionPhase.Briefing;
             _resultNotice = null;
             _nextSave = 0;
@@ -326,13 +443,25 @@ namespace OperationHeist.Network
             _lastPhase = mission.Phase;
         }
 
-        private string GetBankHint(NetworkDepotMission mission, bool aiming)
+        private static string GetBankInstruction(NetworkDepotMission mission)
         {
-            var prompt = aiming ? _localMotor.GetComponent<NetworkLootInteractor>().BankHint() : null;
-            return prompt ?? (!mission.AccessGranted ? "Conecta los cables del pasillo derecho: 2–4–1–3." :
+            return !mission.AccessGranted ? "Conecta los cables del pasillo derecho: 2–4–1–3." :
                 !mission.CamerasOffline ? "Activa los interruptores hasta obtener el estado 101." :
                 !mission.VaultAvailable ? "Cámaras desconectadas. Acérquense a la bóveda y confirmen con E." :
-                "Recoge el expediente y vuelve al terminal.");
+                "Recoge el expediente y vuelve al terminal.";
+        }
+
+        private static string GetGameplayInstruction(NetworkDepotMission mission, NetworkLootItem carried) =>
+            carried != null ? $"Carga: {carried.DisplayName}\nE en terminal · G devuelve la carga" :
+            mission.Deposited == mission.Required ? (mission.IsBank ? "Entra en la zona del terminal y pulsa E para evacuar." :
+                "Reúne al equipo ante el terminal. Míralo y pulsa E para evacuar.") :
+            mission.IsBank ? GetBankInstruction(mission) : mission.CurrentInstruction ?? "Recoge el botín y llévalo al terminal.";
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
         private static RectTransform Box(Transform parent, string name, Vector2 pos, Vector2 size, Color color)
@@ -343,7 +472,10 @@ namespace OperationHeist.Network
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
             rect.anchoredPosition = pos;
             rect.sizeDelta = size;
-            go.GetComponent<Image>().color = color;
+            var image = go.GetComponent<Image>();
+            image.sprite = MissionHudStyle.WhiteSprite();
+            image.color = color;
+            image.raycastTarget = false;
             return rect;
         }
 
@@ -361,16 +493,21 @@ namespace OperationHeist.Network
             label.color = color;
             label.text = text;
             label.raycastTarget = false;
+            label.alignment = TextAnchor.MiddleLeft;
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, .5f);
+            outline.effectDistance = new Vector2(1f, -1f);
             return label;
         }
 
         private InputField Field(Transform parent, string name, Vector2 pos, Vector2 size, string placeholder)
         {
-            var box = Box(parent, name, pos, size, new Color(.19f, .16f, .14f));
-            var textPosition = new Vector2(10, -6);
-            var textSize = size - new Vector2(20, 12);
-            var guide = Label(box, "Placeholder", placeholder, textPosition, textSize, 20, Muted);
-            var text = Label(box, "Text", "", textPosition, textSize, 20, Paper);
+            var box = Box(parent, name, pos, size, new Color(.08f, .08f, .08f, .85f));
+            box.GetComponent<Image>().raycastTarget = true;
+            var textPosition = new Vector2(12, -8);
+            var textSize = size - new Vector2(24, 16);
+            var guide = Label(box, "Placeholder", placeholder, textPosition, textSize, 18, Muted);
+            var text = Label(box, "Text", "", textPosition, textSize, 18, Paper);
             text.raycastTarget = true;
             var field = box.gameObject.AddComponent<InputField>();
             field.textComponent = text;
@@ -379,14 +516,17 @@ namespace OperationHeist.Network
             return field;
         }
 
-        private Button Button(Transform parent, string name, string caption, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction action)
+        private Button TypoButton(Transform parent, string name, string caption, Vector2 pos, Vector2 size, int fontSize,
+            UnityEngine.Events.UnityAction action)
         {
-            var box = Box(parent, name, pos, size, new Color(.27f, .38f, .37f));
+            var box = Box(parent, name, pos, size, new Color(1f, 1f, 1f, .03f));
             var button = box.gameObject.AddComponent<Button>();
-            button.targetGraphic = box.GetComponent<Image>();
+            var graphic = box.GetComponent<Image>();
+            graphic.raycastTarget = true;
+            button.targetGraphic = graphic;
             var colors = button.colors;
-            colors.highlightedColor = Amber;
-            colors.selectedColor = Amber;
+            colors.highlightedColor = new Color(1.2f, 1.2f, 1.15f);
+            colors.selectedColor = new Color(1.3f, 1.3f, 1.22f);
             colors.pressedColor = Muted;
             button.colors = colors;
             button.onClick.AddListener(() =>
@@ -394,8 +534,13 @@ namespace OperationHeist.Network
                 _feedback.PlayOneShot(ContractSfx.Get(ContractSfx.Cue.Latch), .26f);
                 action();
             });
-            var label = Label(box, "Label", caption, Vector2.zero, size, 20, Paper);
-            label.alignment = TextAnchor.MiddleCenter;
+            var label = Label(box, "Label", caption, Vector2.zero, size, fontSize, Paper);
+            label.alignment = TextAnchor.MiddleLeft;
+            var labelRect = label.rectTransform;
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(8, 0);
+            labelRect.offsetMax = Vector2.zero;
             return button;
         }
     }

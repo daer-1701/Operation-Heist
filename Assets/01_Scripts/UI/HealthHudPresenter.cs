@@ -10,9 +10,13 @@ namespace OperationHeist.UI
         [SerializeField] private PlayerHealth health;
         private Canvas _canvas;
         private Image _fill;
+        private Image _panel;
+        private Image _damageVignette;
         private Text _label;
         private Font _font;
         private bool _visible = true;
+        private float _lastHealth = -1f;
+        private float _damageFlash;
 
         public void SetVisible(bool visible)
         {
@@ -25,13 +29,14 @@ namespace OperationHeist.UI
         {
             Unsubscribe();
             health = value;
+            _lastHealth = -1f;
             if (isActiveAndEnabled) Subscribe();
             Refresh();
         }
 
         private void Awake()
         {
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _font = MissionHudStyle.ResolveFont();
             if (health == null) health = GetComponent<PlayerHealth>();
             Build();
         }
@@ -77,15 +82,39 @@ namespace OperationHeist.UI
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = .5f;
 
-            var panel = CreateRect("HealthPanel", root.transform, new Vector2(40, 120), new Vector2(320, 58), new Vector2(0, 0));
-            panel.gameObject.AddComponent<Image>().color = new Color(0.06f, 0.1f, 0.12f, 0.92f);
-            var track = CreateRect("Track", panel, new Vector2(14, -34), new Vector2(292, 12), new Vector2(0, 1));
-            track.gameObject.AddComponent<Image>().color = new Color(0.18f, 0.25f, 0.28f, 1f);
-            var fill = CreateRect("Fill", track, Vector2.zero, new Vector2(292, 12), new Vector2(0, 1));
-            _fill = fill.gameObject.AddComponent<Image>();
-            _fill.color = new Color(0.35f, 0.85f, 0.7f, 1f);
-            _label = CreateLabel(panel, "Label", new Vector2(14, -8), new Vector2(292, 24));
+            // Edge vignette flash used by many FPS/horror titles when health drops.
+            _damageVignette = MissionHudStyle.Plate(root.transform, "DamageVignette", MissionHudStyle.Center,
+                Vector2.zero, new Vector2(1920, 1080), Color.clear);
+            var vigRect = _damageVignette.rectTransform;
+            vigRect.anchorMin = Vector2.zero;
+            vigRect.anchorMax = Vector2.one;
+            vigRect.offsetMin = vigRect.offsetMax = Vector2.zero;
+            _damageVignette.sprite = MissionHudStyle.VignetteSprite();
+            _damageVignette.raycastTarget = false;
+
+            _panel = MissionHudStyle.SoftPlate(root.transform, "HealthPanel", MissionHudStyle.BottomLeft,
+                new Vector2(40, 36), new Vector2(248, 42), MissionHudStyle.Panel);
+            _label = MissionHudStyle.Label(_panel.transform, "Label", _font, MissionHudStyle.TopLeft,
+                new Vector2(14, -8), new Vector2(220, 26), 20, MissionHudStyle.Paper, TextAnchor.MiddleLeft);
+            var track = MissionHudStyle.Plate(_panel.transform, "Track", MissionHudStyle.TopLeft,
+                new Vector2(14, -32), new Vector2(196, 3), new Color(.52f, .57f, .56f, .35f));
+            _fill = MissionHudStyle.Plate(track.transform, "Fill", MissionHudStyle.TopLeft,
+                Vector2.zero, new Vector2(196, 3), MissionHudStyle.Paper);
+        }
+
+        private void LateUpdate()
+        {
+            if (_damageVignette == null) return;
+            if (_damageFlash > 0f)
+            {
+                _damageFlash = Mathf.Max(0f, _damageFlash - Time.unscaledDeltaTime);
+                float t = Mathf.Clamp01(_damageFlash / .55f);
+                _damageVignette.color = new Color(.78f, .12f, .14f, .55f * t);
+            }
+            else if (_damageVignette.color.a > 0f)
+                _damageVignette.color = Color.clear;
         }
 
         private void Refresh()
@@ -94,36 +123,24 @@ namespace OperationHeist.UI
             bool show = isActiveAndEnabled && _visible && health.isActiveAndEnabled;
             _canvas.enabled = show;
             if (!show) return;
+
+            if (_lastHealth >= 0f && health.CurrentHealth < _lastHealth - .05f && !health.IsIncapacitated)
+                _damageFlash = .55f;
+            _lastHealth = health.CurrentHealth;
+
             float bleedNorm = health.BleedoutDuration > 0f ? health.BleedoutRemaining / health.BleedoutDuration : 0f;
-            float width = 292f * (health.IsIncapacitated ? Mathf.Clamp01(bleedNorm) : health.NormalizedHealth);
-            _fill.rectTransform.sizeDelta = new Vector2(width, 12f);
+            float width = 196f * (health.IsIncapacitated ? Mathf.Clamp01(bleedNorm) : health.NormalizedHealth);
+            _fill.rectTransform.sizeDelta = new Vector2(width, 3f);
             _fill.color = health.IsIncapacitated
-                ? new Color(0.95f, 0.35f, 0.25f, 1f)
-                : Color.Lerp(new Color(0.9f, 0.35f, 0.25f), new Color(0.35f, 0.85f, 0.7f), health.NormalizedHealth);
+                ? MissionHudStyle.Danger
+                : Color.Lerp(MissionHudStyle.Danger, MissionHudStyle.Paper, health.NormalizedHealth);
+            _label.color = health.IsIncapacitated ? MissionHudStyle.Danger : MissionHudStyle.Paper;
+            _panel.color = health.IsIncapacitated
+                ? new Color(.18f, .05f, .05f, .82f)
+                : MissionHudStyle.Panel;
             _label.text = health.IsIncapacitated
-                ? (health.IsAlive ? "DERRIBADO  ·  sangrado " + Mathf.CeilToInt(health.BleedoutRemaining) + "s" : "FUERA DE COMBATE")
-                : "VITALIDAD  " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth);
-        }
-
-        private static RectTransform CreateRect(string name, Transform parent, Vector2 pos, Vector2 size, Vector2 anchor)
-        {
-            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
-            rect.anchoredPosition = pos;
-            rect.sizeDelta = size;
-            return rect;
-        }
-
-        private Text CreateLabel(Transform parent, string name, Vector2 pos, Vector2 size)
-        {
-            var rect = CreateRect(name, parent, pos, size, new Vector2(0, 1));
-            var text = rect.gameObject.AddComponent<Text>();
-            text.font = _font;
-            text.fontSize = 18;
-            text.color = Color.white;
-            text.raycastTarget = false;
-            return text;
+                ? (health.IsAlive ? "DERRIBADO" : "FUERA DE COMBATE")
+                : "VITALIDAD  " + Mathf.CeilToInt(health.CurrentHealth);
         }
     }
 }

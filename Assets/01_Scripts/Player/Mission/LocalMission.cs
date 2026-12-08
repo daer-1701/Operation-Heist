@@ -42,6 +42,10 @@ namespace OperationHeist.Player
         public bool Detected { get; private set; }
         public bool SelfRecoveryAvailable { get; private set; } = true;
         public float RecoveryProgress { get; private set; }
+        /// <summary>When true, mission time and player input stay frozen for a presentation beat (title card).</summary>
+        public bool PresentationHold { get; private set; }
+        /// <summary>When true, Escape is consumed by an open UI layer (options/submenu) instead of toggling pause.</summary>
+        public bool UiBlocksPause { get; set; }
         private PlayerHealth _boundHealth;
 
         public MissionPhase Phase { get; private set; } = MissionPhase.Briefing;
@@ -224,12 +228,12 @@ namespace OperationHeist.Player
 
         private void Update()
         {
-            if (_pause.WasPressedThisFrame()) TogglePause();
+            if (_pause.WasPressedThisFrame() && !UiBlocksPause) TogglePause();
             Tick(Time.deltaTime, _recover.IsPressed());
         }
         private void OnApplicationFocus(bool focus)
         {
-            if (!focus && Phase == MissionPhase.Playing)
+            if (!focus && Phase == MissionPhase.Playing && !PresentationHold)
                 SetPhase(MissionPhase.Paused, "Operación en pausa");
         }
         public void StartMission() => StartMission(null);
@@ -258,8 +262,17 @@ namespace OperationHeist.Player
         }
         public void TogglePause()
         {
+            if (PresentationHold) return;
             if (Phase == MissionPhase.Playing) SetPhase(MissionPhase.Paused, "Operación en pausa");
             else if (Phase == MissionPhase.Paused) SetPhase(MissionPhase.Playing, "Operación reanudada");
+        }
+
+        public void SetPresentationHold(bool hold)
+        {
+            if (PresentationHold == hold) return;
+            PresentationHold = hold;
+            ApplyControl();
+            Changed?.Invoke();
         }
         public void RestartMission()
         {
@@ -268,7 +281,7 @@ namespace OperationHeist.Player
         }
         public void Tick(float deltaTime, bool selfRecoveryHeld = false)
         {
-            if (Phase != MissionPhase.Playing || !MissionAlarm.FinitePositive(deltaTime)) return;
+            if (PresentationHold || Phase != MissionPhase.Playing || !MissionAlarm.FinitePositive(deltaTime)) return;
             RemainingSeconds = Mathf.Max(0, RemainingSeconds - deltaTime);
             _navigation?.Tick(deltaTime); _defense.Tick(deltaTime);
             if (security != null && security.AdvanceCameraTimer(deltaTime))
@@ -383,7 +396,8 @@ namespace OperationHeist.Player
         private void ApplyControl()
         {
             if (player == null) return;
-            bool allow = Phase == MissionPhase.Playing && (health == null || !health.IsIncapacitated);
+            bool allow = Phase == MissionPhase.Playing && !PresentationHold &&
+                (health == null || !health.IsIncapacitated);
             player.SetGameplayInputEnabled(allow);
         }
     }

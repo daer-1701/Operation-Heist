@@ -49,3 +49,15 @@ Codex en el chat de conexión online reserva [online-room-code](Tasks/online-roo
 ## Señalética física — 3 de diciembre de 2026
 
 Codex en jugabilidad reserva WorldSignage, CampaignAnnex, CampaignChapterTests y el informe de entrega. Las placas se montan en los diez contratos desde sus textos existentes. El montaje de personajes conserva su reserva de arte.
+
+## HUD de partida — 7 de diciembre de 2026
+
+Codex reserva los presentadores del HUD individual y cooperativo, su estilo compartido y la referencia entre ensamblados en `campaign-gameplay`. La reserva incluye únicamente la presentación de los estados que expone la misión. La integración de contenido de arte conserva sus rutas.
+
+## Arte del capítulo I — 7 de diciembre de 2026
+
+Codex integra la presentación de `Heist_Depot` y `Heist_DepotCoop`, los modelos y materiales en `Assets/04_Models/ThirdParty/Depot` y `Assets/03_Materials/DepotArt`, y el montaje `Assets/01_Scripts/Editor/DepotArtBuilder.cs`, con sus metadatos. Se conservan las raíces y componentes de misión, patrulla e interacción. La selección y auditoría registran las incorporaciones en `Docs/AssetManifest.csv` y `Tools/Audit-Assets.ps1`.
+
+## Resolución del menú y ajustes de pantalla — 8 de diciembre de 2026
+
+Codex actualiza `LocalMissionPresenter` y las dos copias de `OH_MainMenuDesk.jpg` en [campaign-gameplay](Tasks/campaign-gameplay.json). La validación se ejecuta en una copia aislada con un perfil de prueba de Windows. El alcance no incluye escenas, reglas ni configuración del proyecto principal.

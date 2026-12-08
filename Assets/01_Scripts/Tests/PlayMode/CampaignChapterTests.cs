@@ -157,6 +157,10 @@ namespace OperationHeist.Tests
                 agent.SetActive(true);
                 mission.Configure(motor, carrier, mission.Duration, mission.RequiredLoot);
                 mission.StartMission();
+                float presentationDeadline = Time.realtimeSinceStartup + 5f;
+                while (mission.PresentationHold && Time.realtimeSinceStartup < presentationDeadline)
+                    yield return null;
+                Assert.That(mission.PresentationHold, Is.False, contract.Title + " no liberó los controles tras la presentación");
                 typeof(FpsController).GetMethod("SetCursorLocked", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(motor, new object[] { true });
 

@@ -12,6 +12,11 @@ namespace OperationHeist.UI
         private Text _prompt;
         private Text _feedback;
         private Image _reticle;
+        private Image _disc;
+        private Image _icon;
+        private Image _holdRing;
+        private Image _promptPlate;
+        private Image _tipPlate;
         private float _feedbackUntil;
 
         private void Awake()
@@ -21,39 +26,51 @@ namespace OperationHeist.UI
             root.transform.SetParent(transform, false);
             _canvas = root.GetComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.sortingOrder = 21;
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
-            var dot = new GameObject("Reticle", typeof(RectTransform), typeof(Image));
-            dot.transform.SetParent(root.transform, false);
-            var rect = dot.GetComponent<RectTransform>();
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(5,5);
-            _reticle = dot.GetComponent<Image>();
-            _reticle.raycastTarget = false;
-            // Built-in runtime font; no external font file or art pack is imported.
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _prompt = Label(root.transform, "Prompt", font, new Vector2(0,-55));
-            _feedback = Label(root.transform, "Feedback", font, new Vector2(0,-90));
-            _feedback.fontSize = 22;
-            _feedback.color = new Color(0.85f,0.95f,0.8f);
-        }
 
-        private static Text Label(Transform parent, string name, Font font, Vector2 position)
-        {
-            var label = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
-            label.transform.SetParent(parent, false);
-            var rect = label.GetComponent<RectTransform>();
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f,0.5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = new Vector2(900,40);
-            var text = label.GetComponent<Text>();
-            text.font = font; text.fontSize = 26; text.color = Color.white;
-            text.alignment = TextAnchor.MiddleCenter; text.raycastTarget = false;
-            text.horizontalOverflow = HorizontalWrapMode.Wrap;
-            label.GetComponent<Shadow>().effectDistance = new Vector2(1,-1);
-            return text;
+            var font = MissionHudStyle.ResolveFont();
+
+            _reticle = MissionHudStyle.Plate(root.transform, "Reticle", MissionHudStyle.Center,
+                Vector2.zero, new Vector2(4, 4), MissionHudStyle.Paper);
+
+            _disc = MissionHudStyle.Plate(root.transform, "PromptDisc", MissionHudStyle.Center,
+                new Vector2(0, 10), new Vector2(58, 58), new Color(1f, 1f, 1f, .95f));
+            _disc.sprite = MissionHudStyle.DiscSprite();
+            _disc.preserveAspect = true;
+            _disc.enabled = false;
+
+            _holdRing = MissionHudStyle.Plate(_disc.transform, "HoldRing", MissionHudStyle.Center,
+                Vector2.zero, new Vector2(64, 64), MissionHudStyle.Paper);
+            _holdRing.sprite = MissionHudStyle.RingSprite();
+            _holdRing.type = Image.Type.Filled;
+            _holdRing.fillMethod = Image.FillMethod.Radial360;
+            _holdRing.fillOrigin = (int)Image.Origin360.Top;
+            _holdRing.fillClockwise = true;
+            _holdRing.fillAmount = 0f;
+            _holdRing.preserveAspect = true;
+            _holdRing.enabled = false;
+
+            _icon = MissionHudStyle.Plate(_disc.transform, "ActionIcon", MissionHudStyle.Center,
+                Vector2.zero, new Vector2(28, 28), MissionHudStyle.Paper);
+            _icon.sprite = MissionHudStyle.IconUse();
+            _icon.preserveAspect = true;
+            _icon.enabled = false;
+
+            _promptPlate = MissionHudStyle.SoftPlate(root.transform, "PromptPlate", MissionHudStyle.Center,
+                new Vector2(0, -36), new Vector2(280, 34), MissionHudStyle.PanelSoft);
+            _prompt = MissionHudStyle.Label(_promptPlate.transform, "Prompt", font, MissionHudStyle.Center,
+                Vector2.zero, new Vector2(260, 30), 17, MissionHudStyle.Paper, TextAnchor.MiddleCenter);
+            _promptPlate.gameObject.SetActive(false);
+
+            _tipPlate = MissionHudStyle.SoftPlate(root.transform, "FeedbackPlate", MissionHudStyle.BottomCenter,
+                new Vector2(0, 78), new Vector2(760, 44), MissionHudStyle.PanelSoft);
+            _feedback = MissionHudStyle.Label(_tipPlate.transform, "Feedback", font, MissionHudStyle.Center,
+                Vector2.zero, new Vector2(730, 40), 17, MissionHudStyle.Paper, TextAnchor.MiddleCenter);
+            _tipPlate.gameObject.SetActive(false);
         }
 
         private void OnEnable() { _interactor.InteractionPerformed += OnInteracted; }
@@ -86,7 +103,8 @@ namespace OperationHeist.UI
             }
             else
                 _feedback.text = "Acción completada: " + target.DisplayName;
-            _feedbackUntil = Time.unscaledTime + 2;
+            _feedbackUntil = Time.unscaledTime + 2.4f;
+            LayoutTip(_tipPlate, _feedback);
         }
 
         private void LateUpdate()
@@ -94,11 +112,59 @@ namespace OperationHeist.UI
             bool visible = _interactor != null && _interactor.CanInteractNow;
             _canvas.enabled = visible;
             if (!visible) return;
-            var target = _interactor.FocusedInteractable;
-            string prompt = target != null ? target.Prompt : "";
+
+            // Crosshair stays a simple center dot.
+            _reticle.enabled = true;
+            _reticle.color = MissionHudStyle.Paper;
+
+            var kind = _interactor.ActiveHoldKind;
+            string prompt = !string.IsNullOrEmpty(_interactor.FocusPrompt)
+                ? _interactor.FocusPrompt
+                : (_interactor.FocusedInteractable != null ? _interactor.FocusedInteractable.Prompt : "");
             if (_prompt.text != prompt) _prompt.text = prompt;
-            _reticle.color = target != null ? new Color(1,0.78f,0.35f) : Color.white;
-            if (Time.unscaledTime >= _feedbackUntil && _feedback.text.Length > 0) _feedback.text = "";
+
+            bool showAction = kind == InteractHoldKind.Use || kind == InteractHoldKind.Pickup || kind == InteractHoldKind.Drop;
+            _disc.enabled = showAction;
+            _icon.enabled = showAction;
+            _promptPlate.gameObject.SetActive(showAction && !string.IsNullOrEmpty(prompt));
+            if (showAction)
+            {
+                _icon.sprite = kind switch
+                {
+                    InteractHoldKind.Pickup => MissionHudStyle.IconPickup(),
+                    InteractHoldKind.Drop => MissionHudStyle.IconDrop(),
+                    _ => MissionHudStyle.IconUse()
+                };
+                float width = Mathf.Clamp(28f + _prompt.preferredWidth, 140f, 560f);
+                _promptPlate.rectTransform.sizeDelta = new Vector2(width, 34f);
+                _prompt.rectTransform.sizeDelta = new Vector2(width - 16f, 30f);
+            }
+
+            bool holding = (kind == InteractHoldKind.Pickup || kind == InteractHoldKind.Drop) && _interactor.HoldProgress > 0f;
+            _holdRing.enabled = holding || kind == InteractHoldKind.Pickup || kind == InteractHoldKind.Drop;
+            if (_holdRing.enabled)
+            {
+                _holdRing.color = new Color(1f, 1f, 1f, holding ? .95f : .2f);
+                _holdRing.fillAmount = kind == InteractHoldKind.Use ? 0f : Mathf.Clamp01(_interactor.HoldProgress);
+            }
+
+            if (Time.unscaledTime >= _feedbackUntil && _feedback.text.Length > 0)
+            {
+                _feedback.text = "";
+                _tipPlate.gameObject.SetActive(false);
+            }
+            else if (_feedback.text.Length > 0)
+                LayoutTip(_tipPlate, _feedback);
+        }
+
+        static void LayoutTip(Image plate, Text label)
+        {
+            bool show = !string.IsNullOrEmpty(label.text);
+            plate.gameObject.SetActive(show);
+            if (!show) return;
+            float width = Mathf.Clamp(36f + label.preferredWidth, 280f, 920f);
+            plate.rectTransform.sizeDelta = new Vector2(width, 44f);
+            label.rectTransform.sizeDelta = new Vector2(width - 30f, 40f);
         }
     }
 }

@@ -2,6 +2,8 @@
 
 Fecha: 29 de octubre de 2026. Instrucción directa del usuario: está prohibido usar assets gratuitos.
 
+Actualización para el rediseño visual del 7 de diciembre de 2026. El usuario autorizó expresamente buscar e integrar modelos 3D gratuitos de terceros, capítulo por capítulo, empezando por Primer trabajo. Para esta selección de modelos quedan sustituidas las restricciones anteriores de autoría propia y de recursos gratuitos. Se mantiene la dirección de evitar modelado con IA generativa. Para la entrega universitaria interna, el usuario delegó la elección de licencias. El capítulo I incorpora recursos publicados como CC0. Registrar autor, ficha, licencia y modificaciones en `Docs/AssetManifest.csv` cuando se incorpore cada modelo.
+
 Esta adenda prevalece sobre las secciones 14, 15, 18, 21, 25 y 26 del GDD v2 donde propongan obtener recursos de terceros o dependan de ello. El DOCX v2 se conserva como antecedente, no como autorización vigente para importar recursos. La adenda debe acompañarlo en la entrega y la próxima revisión del GDD debe incorporar estos cambios.
 
 ## Regla aplicada

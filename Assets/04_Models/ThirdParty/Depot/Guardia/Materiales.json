@@ -1,0 +1,125 @@
+{
+  "entries": [
+    {
+      "name": "Guardia_00",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_00.png"
+    },
+    {
+      "name": "Guardia_01",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_01.png"
+    },
+    {
+      "name": "Guardia_02",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": true,
+      "texture": "Guardia_02.png"
+    },
+    {
+      "name": "Guardia_03",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": true,
+      "texture": "Guardia_03.png"
+    },
+    {
+      "name": "Guardia_04",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_04.png"
+    },
+    {
+      "name": "Guardia_05",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_05.png"
+    },
+    {
+      "name": "Guardia_06",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": true,
+      "texture": "Guardia_06.png"
+    },
+    {
+      "name": "Guardia_07",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_07.png"
+    },
+    {
+      "name": "Guardia_08",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_08.png"
+    },
+    {
+      "name": "Guardia_09",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_09.png"
+    },
+    {
+      "name": "Guardia_10",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "cutout": false,
+      "texture": "Guardia_10.png"
+    }
+  ]
+}

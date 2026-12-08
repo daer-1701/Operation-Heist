@@ -3,6 +3,7 @@
     "rootNamespace": "OperationHeist.Network",
     "references": [
         "OperationHeist.Player",
+        "OperationHeist.UI",
         "Unity.Netcode.Runtime",
         "Unity.Networking.Transport",
         "Unity.Services.Core",

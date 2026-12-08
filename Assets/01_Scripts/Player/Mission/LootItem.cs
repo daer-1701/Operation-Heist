@@ -14,7 +14,7 @@ namespace OperationHeist.Player
         public bool IsDeposited { get; private set; }
         public LootCarrier Carrier { get; private set; }
         public string DisplayName => displayName;
-        public string Prompt => IsDeposited ? "Expediente asegurado" : "[E] Recoger " + displayName;
+        public string Prompt => IsDeposited ? "Expediente asegurado" : "[E] Mantén para recoger " + displayName;
         public void Configure(string label) { displayName = string.IsNullOrWhiteSpace(label) ? "Expediente" : label; }
         public bool CanInteract(PlayerInteractor actor)
         {
